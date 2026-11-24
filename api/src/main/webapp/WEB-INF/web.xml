@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>VHP DataSteward API</display-name>
+
+  <!--
+    Application id used to look up ALL config from the config database
+    (SELECT config_id, config_data FROM config WHERE app_id = 'datasteward' OR app_id = 'global').
+    Both the Casdoor valve (config_id 'auth') and StartupConfig (config_id 'database')
+    key off this. The config DB connection itself comes from setenv (CONFIG_JDBC_URL,
+    CONFIG_JDBC_USERNAME, CONFIG_JDBC_PASSWORD). See deploy/config-seed.sql.
+  -->
+  <context-param>
+    <param-name>app_id</param-name>
+    <param-value>datasteward</param-value>
+  </context-param>
+
+  <!-- Jersey 3.x servlet -->
+  <servlet>
+    <servlet-name>VHP DataSteward API</servlet-name>
+    <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+    <init-param>
+      <param-name>jakarta.ws.rs.Application</param-name>
+      <param-value>org.voror.common.web.JerseyApplication</param-value>
+    </init-param>
+    <init-param>
+      <param-name>jersey.config.server.provider.packages</param-name>
+      <param-value>org.voror.datasteward;org.voror.common.auth</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>VHP DataSteward API</servlet-name>
+    <url-pattern>/api/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- Machine-to-machine surface (blocking DPA checks called by FeedSender, etc.) -->
+  <servlet-mapping>
+    <servlet-name>VHP DataSteward API</servlet-name>
+    <url-pattern>/machine-api/*</url-pattern>
+  </servlet-mapping>
+
+  <!--
+    Unauthenticated surface: a SEPARATE Jersey servlet at /public/* that registers SystemEndpoint
+    only (/system/auth-config, /auth-token, /health, /version: the calls the SPA makes before it
+    has a token, plus probes). CasdoorAuthenticatorValve's public/protected split is a path-prefix
+    check ("/api/", "/machine-api/" are protected, everything else is public); it does NOT consult
+    the security-constraint below. Until 2026-11-18 /public/* was mapped to the main servlet above,
+    which made every resource (organisations, DPAs, DSAs, regions, writes included) reachable
+    without a token. Never map the main servlet here, and never add a data resource to this list:
+    anything registered on this servlet is open to the internet. PublicPathTest checks this.
+  -->
+  <servlet>
+    <servlet-name>VHP DataSteward Public</servlet-name>
+    <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+    <init-param>
+      <param-name>jakarta.ws.rs.Application</param-name>
+      <param-value>org.voror.common.web.JerseyApplication</param-value>
+    </init-param>
+    <init-param>
+      <param-name>jersey.config.server.provider.classnames</param-name>
+      <param-value>org.voror.datasteward.endpoints.SystemEndpoint</param-value>
+    </init-param>
+    <init-param>
+      <param-name>jersey.config.server.wadl.disableWadl</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <load-on-startup>2</load-on-startup>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>VHP DataSteward Public</servlet-name>
+    <url-pattern>/public/*</url-pattern>
+  </servlet-mapping>
+
+  <!--
+    DataStewardStartupConfig (@WebListener, auto-registered) initialises ConfigManager
+    from the config DB (app_id=datasteward) and opens the MySQL pool from the 'database'
+    config row. If that row is absent the app still boots so /public/system/* answers;
+    DB-backed endpoints fail until it is configured (see deploy/config-seed.sql).
+  -->
+
+  <!-- HSTS filter -->
+  <filter>
+    <filter-name>HstsFilter</filter-name>
+    <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
+    <init-param>
+      <param-name>hstsEnabled</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>hstsMaxAgeSeconds</param-name>
+      <param-value>31536000</param-value>
+    </init-param>
+  </filter>
+  <filter-mapping>
+    <filter-name>HstsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!--
+    SPA history-mode fallback: forwards extensionless, non-API routes to the Vue app
+    shell (/index.html) so deep links / refreshes work. The bundled SPA is served from
+    the WAR root; /api/* and static assets pass straight through.
+  -->
+  <filter>
+    <filter-name>SpaForwardFilter</filter-name>
+    <filter-class>org.voror.datasteward.web.SpaForwardFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>SpaForwardFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- Serve the SPA shell at the context root. -->
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <!-- Application security roles (populated per DSM/UM authorization in later phases) -->
+  <security-role>
+    <role-name>vhp_service</role-name>
+  </security-role>
+  <security-role>
+    <role-name>datasteward_admin</role-name>
+  </security-role>
+  <security-role>
+    <role-name>datasteward_read</role-name>
+  </security-role>
+
+  <!--
+    Informational only: Tomcat container-managed security is not in use here (no
+    <auth-constraint>/<login-config>), so this <security-constraint> does not itself
+    enforce anything. Actual authn/authz is enforced entirely by
+    CasdoorAuthenticatorValve (see META-INF/context.xml), whose public/protected
+    decision is the hardcoded path-prefix check described above the /public/* mapping.
+    This block just documents which paths are meant to be reachable without a token.
+  -->
+  <security-constraint>
+    <web-resource-collection>
+      <web-resource-name>Public</web-resource-name>
+      <url-pattern>/public/*</url-pattern>
+    </web-resource-collection>
+  </security-constraint>
+
+</web-app>

@@ -1,0 +1,1 @@
+import{b as t}from"./index-Ds1oDAHL.js";import{o as a,f as c,h as o}from"./vendor-DN-FZYwn.js";const s={},n={class:"callback"};function r(l,e){return a(),c("div",n,[...e[0]||(e[0]=[o("p",null,"Authenticating…",-1)])])}const f=t(s,[["render",r],["__scopeId","data-v-4e25c30e"]]);export{f as default};

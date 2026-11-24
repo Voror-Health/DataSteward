@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    voror-parent (Java 21, Jakarta EE 10, Tomcat 11) is defined in the repo-root
+    aggregator POM. In the current on-disk layout that file lives at ../../Original/pom.xml
+    and is also installed to the local .m2 repository. Resolution falls back to .m2
+    like the sibling modules (voror-common, vhp-messaging-api, etc.).
+  -->
+  <parent>
+    <groupId>org.voror</groupId>
+    <artifactId>voror-parent</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <relativePath>../voror/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>vhp-datasteward</artifactId>
+  <packaging>pom</packaging>
+  <name>VHP DataSteward</name>
+  <description>
+    Merged Data Sharing Manager (DSM) + User Manager (UM) service.
+    Java 21 / Tomcat 11 (Jakarta EE 10) / Casdoor / MySQL 8.4.
+  </description>
+
+  <modules>
+    <module>api</module>
+    <!--
+      frontend/ is a Vite/Vue app; it is not a Maven reactor module but IS built as
+      part of `mvn package` by the api module (frontend-maven-plugin) and bundled into
+      the WAR root — one combined deployable. See api/pom.xml and the module README.
+    -->
+  </modules>
+
+</project>

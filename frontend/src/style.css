@@ -1,0 +1,117 @@
+@import '@fortawesome/fontawesome-free/css/all.css';
+
+/* Variable-font files carried over from the original DataSharingManager Vue3 theme
+   (Original/DataSharingManager-master, VUE/frontend-vue3/dist/themes, both aura
+   variants ship the same two font files under their own fonts subfolder). */
+@font-face {
+  font-family: "Inter var";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/Inter-roman.var.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Inter var";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/Inter-italic.var.woff2") format("woff2-variations");
+}
+
+/* App-chrome brand colors (Sidebar/NavBar backgrounds) — a distinct layer from PrimeVue's
+   own component primary color (set via the DataStewardPreset in main.ts). Carried over
+   verbatim from the original DataSharingManager Vue3 src/style.css. Note dark mode here is
+   wine/maroon, NOT the indigo used for PrimeVue's dark-mode primary — two separate palettes
+   by original design, not a mistake. */
+:root {
+  --voror-primary: #5a7999;
+  --voror-primary-hover: #4a6989;
+  --voror-secondary: #04466b;
+  --sidebar-text: #ffffff;
+}
+.p-dark {
+  --voror-primary: #6b0546;
+  --voror-secondary: #3b0016;
+  --voror-primary-hover: #670041;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+#app {
+  font-family: "Inter var", Lato, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #04466b;
+  margin-top: 60px;
+}
+
+.router-wrapper {
+  overflow: hidden;
+}
+
+.header {
+  width: 101%;
+  min-width: 100%;
+  margin: -64px 0 0 -8px;
+  overflow: hidden;
+  color: #04466b;
+  outline: lightgray double 1px;
+}
+
+@media (max-width: 1200px) {
+  .router-wrapper {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Form field with a fixed label above the control (replaces PrimeVue FloatLabel, whose label overlapped the
+   browser's dd/mm/yyyy placeholder on date inputs). */
+.dsm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.dsm-field > label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Details form at the top of an agreement page: four columns, two on tablets, one on phones. */
+.dsm-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px 0;
+}
+.dsm-editor-grid .span-2 {
+  grid-column: span 2;
+}
+.dsm-editor-grid .dsm-field > :not(label) {
+  width: 100%;
+}
+.dsm-editor-grid .req {
+  color: red;
+}
+@media (max-width: 900px) {
+  .dsm-editor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .dsm-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .dsm-editor-grid .span-2 {
+    grid-column: auto;
+  }
+}
+.dsm-editor-grid .span-full {
+  grid-column: 1 / -1;
+}

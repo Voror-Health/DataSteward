@@ -1,0 +1,1 @@
+import{c as t}from"./index-Cq56K0xL.js";import{o as c,f as a,h as o}from"./vendor-CC4a-sYT.js";const s={},n={class:"callback"};function r(l,e){return c(),a("div",n,[...e[0]||(e[0]=[o("p",null,"Authenticating…",-1)])])}const f=t(s,[["render",r],["__scopeId","data-v-4e25c30e"]]);export{f as default};
