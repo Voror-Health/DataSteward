@@ -166,12 +166,15 @@ const sidebarItems: SidebarItem[] = reactive([
   ...(hasCasdoorAdminRole()
     ? [{ label: 'Audit', icon: 'fa-solid fa-history', routeName: 'Audit', available: true, command: () => router.push('/audit') }]
     : []),
-  // Admin-only, as the user API (Casdoor admin roles).
+  // User Manager screens, for Casdoor admins (the user API is admin-only; applications and delegations are open to
+  // read but only admins change them).
   ...(hasCasdoorAdminRole()
-    ? [{ label: 'Users', icon: 'fa-solid fa-users', routeName: 'Users', available: true, command: () => router.push('/users') }]
+    ? [
+        { label: 'Users', icon: 'fa-solid fa-users', routeName: 'Users', available: true, command: () => router.push('/users') },
+        { label: 'Applications', icon: 'fa-solid fa-cubes', routeName: 'Applications', available: true, command: () => router.push('/applications') },
+        { label: 'Delegations', icon: 'fa-solid fa-share-nodes', routeName: 'Delegations', available: true, command: () => router.push('/delegations') },
+      ]
     : []),
-  { label: 'Applications', icon: 'fa-solid fa-cubes', available: false, command: () => {} },
-  { label: 'Delegations', icon: 'fa-solid fa-share-nodes', available: false, command: () => {} },
 ])
 
 function toggle() {

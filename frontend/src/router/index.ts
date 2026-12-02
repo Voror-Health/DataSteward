@@ -3,7 +3,7 @@ import { getAppBasePath } from '@/services/routes'
 import { canView } from '@/services/userManager'
 import Home from '@/views/Home.vue'
 
-// Remaining UM views (users, applications, delegations, ...) are added in P6.
+// User Manager views: users, applications (with policies), delegations.
 // Keep KNOWN_ROUTES in src/services/routes.ts in sync.
 const routes = [
   {
@@ -104,6 +104,16 @@ const routes = [
     path: '/users',
     name: 'Users',
     component: () => import('@/views/Users.vue'),
+  },
+  {
+    path: '/applications',
+    name: 'Applications',
+    component: () => import('@/views/Applications.vue'),
+  },
+  {
+    path: '/delegations',
+    name: 'Delegations',
+    component: () => import('@/views/Delegations.vue'),
   },
   {
     path: '/unauthorised',

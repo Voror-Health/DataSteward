@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import org.voror.common.auth.RequiresAdmin;
 import org.voror.common.web.AbstractEndpoint;
 import org.voror.datasteward.audit.Audit;
+import org.voror.datasteward.dal.DelegationDal;
 import org.voror.datasteward.dal.Tx;
 import org.voror.datasteward.dal.UserManagerDal;
 import org.voror.datasteward.json.JsonUmUser;
@@ -61,11 +62,18 @@ public final class UserEndpoint extends AbstractEndpoint {
     @Timed(absolute = true, name = "DataSteward.UserEndpoint.Users")
     @Path("/users")
     @RequiresAdmin({AdminRoles.UI_ADMIN, AdminRoles.DATASTEWARD_ADMIN})
-    @Operation(summary = "Casdoor users of the organisation, filtered by name / display name / e-mail")
-    public Response users(@Context SecurityContext sc, @QueryParam("search") String search) throws Exception {
+    @Operation(summary = "Casdoor users of the organisation, filtered by name / display name / e-mail; with "
+            + "organisationId, only users with a project assignment at that DataSteward organisation")
+    public Response users(@Context SecurityContext sc, @QueryParam("search") String search,
+                          @QueryParam("organisationId") String organisationId) throws Exception {
         super.setLogbackMarkers(sc);
         try {
-            return Response.ok(UserDirectory.get().search(search)).build();
+            List<JsonUmUser> found = UserDirectory.get().search(search);
+            if (!blank(organisationId)) {
+                java.util.Set<String> ids = new java.util.HashSet<>(new DelegationDal().userIdsAtOrganisation(organisationId));
+                found = found.stream().filter(u -> u.getUserId() != null && ids.contains(u.getUserId())).toList();
+            }
+            return Response.ok(found).build();
         } catch (CasdoorUsers.CasdoorException e) {
             return casdoorError(e);
         } finally {

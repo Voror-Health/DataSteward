@@ -330,6 +330,47 @@ class UserManagerEndpointsTest {
         assertEquals(400, me.defaultProject(as("frank"), "").getStatus());
     }
 
+    // ------------------------------------------------------------------ another app's view (vhp-recordviewer)
+
+    @Test
+    void userAccessGivesTheNamedUsersProfilesForTheNamedApplication() throws Exception {
+        casdoor.addUser("frank", "Frank F", FRANK);
+        exec("INSERT INTO user_application_policy (user_id, application_policy_id) VALUES (?, ?)", FRANK, POL_ADMIN);
+        exec("INSERT INTO user_project (id, user_id, organisation_id, project_id, is_default, is_deleted) VALUES ('up1', ?, ?, ?, 1, 0)", FRANK, ORG, P1);
+        exec("INSERT INTO user_project (id, user_id, organisation_id, project_id, is_default, is_deleted) VALUES ('up2', ?, ?, ?, 0, 0)", FRANK, ORG, P2);
+        exec("INSERT INTO project_application_policy (project_uuid, application_policy_id) VALUES (?, ?)", P1, POL_ADMIN);
+        exec("INSERT INTO project_application_policy (project_uuid, application_policy_id) VALUES (?, ?)", P2, POL_USER);
+
+        UserAccessEndpoint access = new UserAccessEndpoint();
+        Response r = access.profile(as("rv-service", "vhp_service"), "frank", "other-app");
+        assertEquals(200, r.getStatus());
+        Map<String, Object> profile = body(r);
+        assertEquals(FRANK, profile.get("userId"));
+        assertEquals("frank", profile.get("name"));
+        List<JsonUserProject> list = castProjects(profile.get("projects"));
+        assertEquals(2, list.size());
+        JsonUserProject p1 = list.stream().filter(p -> p.getProjectId().equals(P1)).findFirst().orElseThrow();
+        assertEquals(List.of("Admin"), p1.getAccessProfiles(), "the named application's profiles only");
+        assertEquals("Org D", p1.getOrganisationName());
+        JsonUserProject p2 = list.stream().filter(p -> p.getProjectId().equals(P2)).findFirst().orElseThrow();
+        assertEquals(List.of(), p2.getAccessProfiles(), "the User policy grants nothing in other-app");
+
+        assertEquals(404, access.profile(as("rv-service", "vhp_service"), "nobody", "other-app").getStatus());
+        assertEquals(400, access.profile(as("rv-service", "vhp_service"), "frank", "").getStatus());
+
+        assertEquals(200, access.defaultProject(as("rv-service", "vhp_service"), "frank", "up2").getStatus());
+        assertEquals(1, count("SELECT COUNT(*) FROM user_project WHERE id = 'up2' AND is_default = 1"));
+        assertEquals(404, access.defaultProject(as("rv-service", "vhp_service"), "frank", "not-franks").getStatus());
+
+        for (Method method : UserAccessEndpoint.class.getDeclaredMethods()) {
+            if (method.isAnnotationPresent(GET.class) || method.isAnnotationPresent(POST.class)) {
+                RequiresAdmin ra = method.getAnnotation(RequiresAdmin.class);
+                assertNotNull(ra, method.getName() + " answers for any user, so it must be for service callers only");
+                assertEquals(List.of("vhp_service"), List.of(ra.value()), method.getName());
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ project tabs
 
     @Test

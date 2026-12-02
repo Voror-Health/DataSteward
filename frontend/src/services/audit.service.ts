@@ -5,7 +5,7 @@ export interface AuditEntry {
   timestamp: string
   /** 0 add, 1 edit, 2 delete */
   auditType: number
-  /** item_type ids (12 project … 19 data set) */
+  /** item_type ids (1 user … 10 application policy, 12 project … 19 data set) */
   itemType: number
   itemUuid?: string
   userId: string
@@ -22,6 +22,11 @@ export const auditActionOptions = [
 
 export const auditItemTypeOptions = [
   { num: 1, name: 'User' },
+  { num: 2, name: 'Delegation' },
+  { num: 3, name: 'Delegation relationship' },
+  { num: 5, name: 'Application' },
+  { num: 6, name: 'Application profile' },
+  { num: 10, name: 'Application policy' },
   { num: 12, name: 'Project' },
   { num: 13, name: 'Cohort' },
   { num: 14, name: 'Region' },

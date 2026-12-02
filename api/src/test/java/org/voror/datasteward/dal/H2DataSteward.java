@@ -94,6 +94,14 @@ public final class H2DataSteward {
                     + " application_policy_id CHAR(36) NOT NULL REFERENCES application_policy (id))");
             s.execute("CREATE TABLE project_application_policy (project_uuid CHAR(36) NOT NULL PRIMARY KEY,"
                     + " application_policy_id CHAR(36) NOT NULL)");
+            // deploy/migrations/2026-11-25_um_applications_delegations.sql
+            s.execute("CREATE TABLE delegation (uuid CHAR(36) NOT NULL PRIMARY KEY, name VARCHAR(100) NOT NULL,"
+                    + " root_organisation CHAR(36), is_deleted TINYINT)");
+            s.execute("CREATE TABLE delegation_relationship (uuid CHAR(36) NOT NULL PRIMARY KEY,"
+                    + " delegation CHAR(36) NOT NULL REFERENCES delegation (uuid), parent_uuid CHAR(36) NOT NULL,"
+                    + " parent_type SMALLINT NOT NULL, child_uuid CHAR(36) NOT NULL, child_type SMALLINT NOT NULL,"
+                    + " include_all_children TINYINT NOT NULL, create_super_users TINYINT NOT NULL,"
+                    + " create_users TINYINT NOT NULL, is_deleted TINYINT)");
             // deploy/migrations/2026-11-18_audit.sql
             s.execute("CREATE TABLE audit (id VARCHAR(36) NOT NULL, user_id VARCHAR(255) NOT NULL,"
                     + " organisation_id VARCHAR(36), project_id VARCHAR(36), timestamp DATETIME NOT NULL,"

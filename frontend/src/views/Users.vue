@@ -3,6 +3,9 @@
   Keycloak: the account (names, e-mail, phone, enabled, password) is created and edited in Casdoor through the API, and
   the assignments (organisation + project the user may act as, region, application policy) are DataSteward's own.
   A user is disabled rather than deleted (Casdoor "forbidden"), which can be undone.
+  Organisation filter (legacy user list): users with an assignment at the chosen organisation. As legacy, super users
+  (and everyone while User Manager is not set up) can pick any organisation in a delegation or list everyone; others pick
+  their selected organisation or one delegated to it (Delegations page). The API does not enforce this, as legacy.
 -->
 <template>
   <Card role="main" aria-label="Users" class="dsm-full-height-card">
@@ -13,6 +16,18 @@
       <div class="dsm-flex-table-container">
         <div class="users-header">
           <Button icon="fa-solid fa-plus" text aria-label="Add user" @click="openNew" />
+          <Select
+            v-model="organisationId"
+            :options="organisationOptions"
+            option-value="uuid"
+            option-label="label"
+            filter
+            :show-clear="mayListAll"
+            :placeholder="mayListAll ? 'All organisations' : 'Organisation'"
+            aria-label="Organisation"
+            style="min-width: 16rem"
+            @change="load"
+          />
           <InputText v-model="search" placeholder="Search name or e-mail" @keyup.enter="load" />
           <Button text icon="fa-solid fa-magnifying-glass" aria-label="Search" @click="load" />
         </div>
@@ -142,7 +157,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import Card from 'primevue/card'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
@@ -165,6 +181,9 @@ import {
   saveAssignments,
   updateUser,
   userLabel,
+  accessLevel,
+  state as umState,
+  userManagerActive,
   type ApplicationPolicy,
   type UmUser,
   type UserProject,
@@ -172,6 +191,7 @@ import {
 import * as regionService from '@/services/region.service'
 import * as projectService from '@/services/project.service'
 import * as orgService from '@/services/organisation.service'
+import * as delegationService from '@/services/delegation.service'
 
 interface OrgOption {
   uuid: string
@@ -206,6 +226,37 @@ const assign = ref<{ applicationPolicyId: string | null; regionId: string | null
 const defaultKey = ref<string | null>(null)
 let rowCounter = 0
 
+const route = useRoute()
+const organisationId = ref<string | null>(null)
+const organisationOptions = ref<{ uuid: string; name: string; label: string }[]>([])
+/** Super users (and everyone while User Manager is not set up) may list every user and any delegated organisation. */
+const mayListAll = computed(() => !userManagerActive() || accessLevel() === 'Super User')
+
+async function loadOrganisations() {
+  const asked = typeof route.query.organisationId === 'string' ? route.query.organisationId : null
+  try {
+    const own = umState.selected?.organisationId
+    const list = mayListAll.value || !own
+      ? await delegationService.getAllDelegatedOrganisations()
+      : await delegationService.getDelegatedOrganisations(own)
+    const options = list.map((o) => ({ uuid: o.uuid, name: o.name, label: o.odsCode ? `${o.name} (${o.odsCode})` : o.name }))
+    if (asked && mayListAll.value && !options.some((o) => o.uuid === asked)) {
+      try {
+        const org = await orgService.getOrganisation(asked)
+        options.unshift({ uuid: asked, name: org.name, label: org.name })
+      } catch {
+        /* unknown organisation: not offered */
+      }
+    }
+    organisationOptions.value = options
+    if (asked && options.some((o) => o.uuid === asked)) organisationId.value = asked
+    else if (!mayListAll.value) organisationId.value = own && options.some((o) => o.uuid === own) ? own : options[0]?.uuid ?? null
+  } catch (err) {
+    console.error('Failed to load delegated organisations', err)
+    organisationOptions.value = []
+  }
+}
+
 function errorDetail(err: any): string {
   const status = err?.response?.status
   if (status === 403) return 'Only DataSteward admins can manage users.'
@@ -216,7 +267,7 @@ function errorDetail(err: any): string {
 async function load() {
   loading.value = true
   try {
-    users.value = await getUsers(search.value.trim() || undefined)
+    users.value = await getUsers(search.value.trim() || undefined, organisationId.value ?? undefined)
   } catch (err) {
     console.error('Failed to load users', err)
     toast.add({ severity: 'error', summary: 'Could not load users', detail: errorDetail(err), life: 5000 })
@@ -313,7 +364,8 @@ async function searchOrgs(query: string) {
 }
 
 function addRow() {
-  const row: Row = { key: `r${++rowCounter}`, organisation: null, projectId: null }
+  const org = organisationOptions.value.find((o) => o.uuid === organisationId.value)
+  const row: Row = { key: `r${++rowCounter}`, organisation: org ? { uuid: org.uuid, name: org.name } : null, projectId: null }
   assign.value.projects.push(row)
   if (!defaultKey.value) defaultKey.value = row.key
 }
@@ -354,7 +406,10 @@ async function saveAssign() {
   }
 }
 
-onMounted(load)
+onMounted(async () => {
+  await loadOrganisations()
+  await load()
+})
 </script>
 
 <style scoped>

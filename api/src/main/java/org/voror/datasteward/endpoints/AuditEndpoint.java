@@ -38,7 +38,7 @@ public final class AuditEndpoint extends AbstractEndpoint {
     @Timed(absolute = true, name = "DataSteward.AuditEndpoint.List")
     @Path("/")
     @RequiresAdmin({AdminRoles.UI_ADMIN, AdminRoles.DATASTEWARD_ADMIN})
-    @Operation(summary = "Audit entries, newest first: {count, entries}. Filters: itemType (12-19), user (contains), itemUuid.")
+    @Operation(summary = "Audit entries, newest first: {count, entries}. Filters: itemType (1-19), user (contains), itemUuid.")
     public Response list(@Context SecurityContext sc,
                          @QueryParam("page") Integer page,
                          @QueryParam("pageSize") Integer pageSize,

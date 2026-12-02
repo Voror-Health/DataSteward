@@ -1,6 +1,7 @@
 org\voror\datasteward\endpoints\DsmWritesTest.class
 org\voror\datasteward\endpoints\UserManagerEndpointsTest$1.class
 org\voror\datasteward\web\EmbeddedServer.class
+org\voror\datasteward\endpoints\UmConfigurationEndpointsTest.class
 org\voror\datasteward\um\CasdoorStub.class
 org\voror\datasteward\dal\ProjectDalDistributionTest.class
 org\voror\datasteward\endpoints\AgreementEndpointWriteTest.class
@@ -13,6 +14,7 @@ org\voror\datasteward\dal\H2DataSteward.class
 org\voror\datasteward\um\CasdoorUsersTest.class
 org\voror\datasteward\endpoints\ProjectEndpointWriteTest.class
 org\voror\auth\casdoor\CasdoorAuthenticatorValve$1.class
+org\voror\datasteward\endpoints\UmConfigurationEndpointsTest$1.class
 org\voror\datasteward\endpoints\UserManagerEndpointsTest.class
 org\voror\datasteward\dal\ProjectDalWriteTest.class
 org\voror\datasteward\endpoints\OrganisationEndpointWriteTest$1.class

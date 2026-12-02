@@ -7,6 +7,7 @@ D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\endpoints\DsmWrit
 D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\endpoints\OrganisationEndpointWriteTest.java
 D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\endpoints\OrganisationHasDpaTest.java
 D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\endpoints\ProjectEndpointWriteTest.java
+D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\endpoints\UmConfigurationEndpointsTest.java
 D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\endpoints\UserManagerEndpointsTest.java
 D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\um\CasdoorStub.java
 D:\VHP\vhp-datasteward\api\src\test\java\org\voror\datasteward\um\CasdoorUsersTest.java

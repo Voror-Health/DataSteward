@@ -1,10 +1,12 @@
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\audit\Audit.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\AddressDal.java
+D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\ApplicationDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\AuditDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\CohortDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DataSetDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DataSharingSummaryDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DataStewardDb.java
+D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DelegationDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DocumentationDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DpaDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\DsaDal.java
@@ -20,10 +22,13 @@ D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\RegionDal.jav
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\Tx.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\dal\UserManagerDal.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\AdminRoles.java
+D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\ApplicationEndpoint.java
+D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\ApplicationPolicyEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\AuditEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\CohortEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\DataSetEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\DataSharingSummaryEndpoint.java
+D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\DelegationEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\DocumentEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\DpaEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\DsaEndpoint.java
@@ -33,6 +38,7 @@ D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\Organis
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\ProjectEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\RegionEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\SystemEndpoint.java
+D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\UserAccessEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\UserEndpoint.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\endpoints\Writes.java
 D:\VHP\vhp-datasteward\api\src\main\java\org\voror\datasteward\enums\MapType.java

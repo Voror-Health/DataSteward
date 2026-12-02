@@ -7,8 +7,8 @@
 --   * the application 'eds-dsa-manager' and its Viewer / Config / Admin / Super User profiles;
 --   * the reference job categories and the three reference policies (User, Super User, God Mode) if missing;
 --   * policy attributes: User -> Viewer, Super User -> Viewer + Admin, God Mode -> Viewer + Admin + Super User.
--- Those attribute choices are a guess at sensible defaults, not legacy data: change them to suit. Until a second pass adds
--- application/policy screens, edit these tables with SQL.
+-- Those attribute choices are a guess at sensible defaults, not legacy data: change them to suit, on the Applications
+-- page (since 2026-11-25) or with SQL.
 -- Fixed ids, INSERT IGNORE: safe to re-run; it never changes rows that already exist.
 
 INSERT IGNORE INTO application (id, name, description, application_tree, is_deleted) VALUES

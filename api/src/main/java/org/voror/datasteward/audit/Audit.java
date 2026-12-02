@@ -42,7 +42,9 @@ public final class Audit {
 
     /** {@code item_type} ids (UI-AuditTrail populate tables.sql). */
     public enum ItemType {
-        USER(1, "User"), PROJECT(12, "Project"), COHORT(13, "Cohort"), REGION(14, "Region"), ORGANISATION(15, "Organisation"),
+        USER(1, "User"), DELEGATION(2, "Delegation"), DELEGATION_RELATIONSHIP(3, "Delegation relationship"),
+        APPLICATION(5, "Application"), APPLICATION_PROFILE(6, "Application profile"),
+        APPLICATION_POLICY(10, "Application policy"), PROJECT(12, "Project"), COHORT(13, "Cohort"), REGION(14, "Region"), ORGANISATION(15, "Organisation"),
         SERVICE(16, "Service"), DPA(17, "Data processing agreement"), DSA(18, "Data sharing agreement"),
         DATASET(19, "Data set");
 

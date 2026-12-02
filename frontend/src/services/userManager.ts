@@ -171,8 +171,12 @@ export function userLabel(u: UmUser): string {
   return u.displayName || full || u.name
 }
 
-export async function getUsers(search?: string): Promise<UmUser[]> {
-  return (await api.get('/user/users', { params: search ? { search } : {} })).data
+/** Casdoor users; with an organisation, only those with an assignment there. */
+export async function getUsers(search?: string, organisationId?: string): Promise<UmUser[]> {
+  const params: Record<string, string> = {}
+  if (search) params.search = search
+  if (organisationId) params.organisationId = organisationId
+  return (await api.get('/user/users', { params })).data
 }
 
 export async function getUser(name: string): Promise<UserDetail> {

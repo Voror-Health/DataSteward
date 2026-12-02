@@ -156,12 +156,19 @@ Later phases:
   *Region read slice done (MapType, JsonRegion, MasterMappingDal, RegionDal, RegionEndpoint).*
 - **P5/P6** — DSM then UM Vue screens.
 
-## Machine API used by the Queue Reader
+## Machine API (Queue Reader, Record Viewer and other services)
 
 | Endpoint | Used by | Answer |
 |---|---|---|
 | `GET /machine-api/organisation/hasDPA?organisationId=<ods\|uuid>` | DPA checks (messaging API, SFTP Reader, Queue Reader) | `true` / `false` (text) |
 | `GET /machine-api/organisation/distributionProjects?odsCode=<ods>` | Queue Reader protocol step (`RunDataDistributionProtocols` subscriber lookup) | JSON array of projects (with `configName`); 404 if no organisation has the ODS code |
+| `GET /machine-api/project?uuid=<uuid>` | vhp-recordviewer (which subscriber database a project's patients are in) | the project JSON (with `configName`); 404 if unknown. Existing endpoint, any signed-in caller |
+| `GET /machine-api/userAccess/profile?name=<casdoor name>&application=<UM app>` | vhp-recordviewer role selector and per-project access check (replaces common/api `/userManager/getUserProfile`, `getProjects`) | `{name, userId, displayName, firstName, lastName, email, application, projects: [JsonUserProject with accessProfiles for that application]}`; 404 if Casdoor has no such user. **`vhp_service` only** (`@RequiresAdmin`), since it answers for any user |
+| `POST /machine-api/userAccess/defaultProject?name=&userProjectId=` | vhp-recordviewer (`/userManager/setDefaultProject`) | 200; 404 if it isn't one of that user's assignments. **`vhp_service` only** |
+
+`userAccess` (`endpoints/UserAccessEndpoint`, added 2026-11-25) uses the same rule as `/me/profile`
+(`MeEndpoint.projectsWithAccess`: the project policy's access profiles that the user's own policy also has, for the named
+UM application). Tested in `UserManagerEndpointsTest.userAccessGivesTheNamedUsersProfilesForTheNamedApplication`.
 
 `distributionProjects` follows the legacy DSM rule (`RdbmsCoreProjectDal.getValidDistributionProjectsForPublisher`):
 the first organisation with exactly that ODS code, its PUBLISHER→PROJECT `master_mapping` rows, then only projects
@@ -339,7 +346,7 @@ Fixes the "high" items of `docs/datasteward-dsm-gap-analysis.md` (workspace `doc
 Covers gap-analysis items #15–#18 (`docs/datasteward-dsm-gap-analysis.md`) plus the Users page. Decisions (from the
 user): **DataSteward manages the Casdoor accounts**; **every UM table is keyed by the Casdoor user's own `id` field**
 (e.g. `demo3user`); **the role selector is ported**. Applications / policies / access-profile
-configuration and delegations are a second pass.
+configuration and delegations are the second pass (2026-11-25, next section).
 
 **Identity.** `user_project`, `user_region`, `user_application_policy` and the project leads (`project.lead_user` /
 `technical_lead_user`) store the Casdoor user's `id`. The valve gives only the user *name*, so `um/UserDirectory` looks
@@ -390,7 +397,7 @@ Casdoor roles. **Fallback:** a user with no assignment granting any DataSteward 
 - The "update password" e-mail: Casdoor has no admin-triggered reset mail, so set a new password instead.
 - Region scoping of the lists for non-super users (legacy `userId` parameter).
 - Recording the selected project in the audit row's `organisation_id` / `project_id`.
-- Editing applications, policies and access profiles (second pass).
+- ~~Editing applications, policies and access profiles~~: done 2026-11-25 (next section), with delegations.
 
 **Tests:**
 - `CasdoorUsersTest`: against `CasdoorStub`, an in-memory Casdoor on `com.sun.net.httpserver`.
@@ -408,3 +415,85 @@ Casdoor roles. **Fallback:** a user with no assignment granting any DataSteward 
 - a real Casdoor. In particular, that this Casdoor version accepts the application's client id/secret for
   `add-user` / `update-user` / `set-password`, honours `columns=` on update, and keeps custom `properties`.
 - real MySQL, Tomcat 11, and the screens in a browser.
+
+## User Manager, second pass: applications, policies, delegations (2026-11-25)
+
+Port of the legacy User Manager "Configuration" page (application editor, application policy editor) and its
+Delegation page. Until now these tables could only be changed with SQL (e.g. `vhp-recordviewer/deploy/datasteward_record_viewer_seed.sql`).
+
+| Endpoint | Who | Does | Legacy |
+|---|---|---|---|
+| `GET /api/application`, `GET /api/application/detail?id=`, `GET /api/application/profiles[?applicationId=]` | signed in | Applications (with profile count); one with its access profiles; profiles of one or all applications | `application/getApplications`, `applicationProfile/getApplicationProfiles` |
+| `POST /api/application` | admin | No id: create (201 + id). With id: name, description, tree (200; 404) | `saveApplication` |
+| `DELETE /api/application?ids=` | admin | Soft-deletes the applications, their profiles, and those profiles' places in every policy | `deleteApplication` |
+| `POST /api/application/profile`, `DELETE /api/application/profile?id=`, `GET /api/application/profile/policies?id=` | write: admin | Add / edit (name, description, super user) / delete an access profile; the policies that grant it | `saveApplicationProfiles`, `deleteApplicationProfile` |
+| `GET /api/applicationPolicy`, `GET /api/applicationPolicy/detail?id=`, `GET /api/applicationPolicy/jobCategories` | signed in | Policies with job category and how many profiles / users / projects have them; one with its profiles; job categories | `getApplicationPolicies`, `roleTypeAccessProfile/getRoleTypeAccessProfiles` |
+| `POST /api/applicationPolicy` | admin | Create / edit name, description, job category (required) | `saveApplicationPolicy` |
+| `POST /api/applicationPolicy/profiles` | admin | `{policyId, profileIds}`: the whole list of profiles the policy grants (removed rows soft-deleted) | `saveRoleTypeAccessProfiles` |
+| `DELETE /api/applicationPolicy?id=` | admin | Soft delete; **409 while a user or project has the policy** | `deleteApplicationPolicy` |
+| `GET /api/delegation[?organisationId=]`, `GET /api/delegation/tree?uuid=` | signed in | Delegations (all, or those the organisation is in); one delegation's organisation tree | `delegation/get`, `delegationRelationship/getd3` |
+| `POST /api/delegation`, `DELETE /api/delegation?uuids=` | admin | Create (name + root organisation) / rename; delete with all its relationships | `saveDelegation`, `deleteDelegation` |
+| `POST /api/delegation/relationship`, `DELETE /api/delegation/relationship?uuid=` | admin | No uuid: add a child organisation under one already in the tree. With uuid: set the "create users" / "create super users" flags. Delete removes the organisation **and its branch** | `saveRelationship` |
+| `GET /api/delegation/delegatedOrganisations?organisationId=`, `GET /api/delegation/allOrganisations` | signed in | The organisation and those delegated to it (direct children in any delegation); every organisation in a delegation | `getDelegatedOrganisations`, `getGodModeOrganisations` |
+| `GET /api/user/users?organisationId=` | admin | Existing list, now optionally limited to users with an assignment at that organisation | `user/getUsers?organisationId=` |
+
+Every write is `@RequiresAdmin({"vhp_ui_admin", "datasteward_admin"})` (legacy `@RequiresAdmin`) and audited with the
+legacy UI-AuditTrail item types (2 delegation, 3 delegation relationship, 5 application, 6 application profile,
+10 application policy). A policy's profile change is one "edited" row on the policy listing what was added and removed
+(legacy wrote one type-7 row per attribute).
+
+**SPA.** The sidebar's Applications and Delegations items (shown to Casdoor admins, like Users) now open pages:
+- **Applications**: an Applications tab (applications; the selected one's access profiles) and an Application policies tab
+  (policies; tick the profiles the selected one grants, grouped by application). Delete is disabled for a policy still in use.
+  Renaming an application or profile shows a warning, because apps find them by name.
+- **Delegations**: pick a delegation, see its organisation tree, select an organisation to set its flags, add an
+  organisation below it, remove it (with its branch), or "View users at this organisation" (Users page, filtered).
+  As legacy, super users (and everyone while User Manager is not set up) see every delegation; others only those their
+  selected organisation is in.
+- **Users**: an organisation filter. Super users (or before UM is set up) may pick any organisation in a delegation or
+  list everyone; others get their selected organisation and the organisations delegated to it, as legacy. A new
+  assignment row starts with the filtered organisation.
+- **Audit**: the new item types are in the filter.
+
+**Rules and differences from legacy:**
+- Names are what apps look up (`eds-dsa-manager` / the `user-manager` row's `application-name` for the role selector,
+  `record-viewer` for the Record Viewer, and profile names such as Viewer / Admin / Super User / record-viewer), so an
+  application name is unique among live applications, a profile name within its application, and a policy name among
+  policies, ignoring case (409). Legacy allowed duplicates. The database has no unique constraint, so SQL seeds can
+  still add a duplicate.
+- Edits update the row in place. Legacy also wrote a deleted copy under a new id as history; the audit's before/after
+  replaces that.
+- Deleting an application deletes its profiles, and deleting a profile takes it out of every policy, so nobody keeps
+  that access through a leftover row. Legacy left them (hidden only by the joins).
+- A policy in use can't be deleted. Legacy allowed it, and `UserManagerDal.getPolicyAttributes` doesn't check the
+  policy's own deleted flag, so a deleted-but-assigned policy would still have granted access.
+- Delegations are a tree: an organisation is in a delegation at most once, a child's parent must already be in it, the
+  root can't change once there are children, and removing an organisation removes its branch. Legacy's UI mostly kept
+  to this but its API didn't check. A flag change keeps the relationship's uuid (legacy deleted it and inserted a copy).
+- Legacy `getSelectedDelegations` had `... or rel.parentUuid = :org and d.isDeleted = 0`, so deleted delegations were
+  listed; fixed. Legacy `getGodModeOrganisations` added one hard-coded organisation uuid; dropped.
+- Delegated organisations are direct children only, as legacy (`include_all_children` is stored as 0, as the legacy UI did).
+
+**Not enforced (as legacy):** delegations only choose what the Users page shows. The user API still lets any Casdoor
+admin edit any user, and the "create users" / "create super users" flags are stored and shown but not checked. Doing
+that would need the API to know which assignment the admin is acting as (as the Record Viewer's `projectID` header).
+Likewise, editing applications and policies needs a Casdoor admin role and, in the SPA, Admin or Super User on the
+selected project (legacy showed the add/delete buttons to Super Users only). The planned server-side enforcement,
+with its open questions, is in [`docs/datasteward-delegation-enforcement.md`](../docs/datasteward-delegation-enforcement.md).
+
+**Deploy:**
+1. Run `deploy/migrations/2026-11-25_um_applications_delegations.sql` against the DataSteward DB. It creates
+   `delegation` / `delegation_relationship` if missing (2026-11-18_user_manager.sql didn't), adds an index on
+   `parent_uuid`, and the User Manager `item_type` rows 0-11. Safe to re-run. Without the tables, the Delegations page
+   and the Users page organisation list fail; nothing else does.
+2. Legacy delegations can be copied in as they are (keyed by organisation uuids, not user ids).
+
+**Tests:** `UmConfigurationEndpointsTest` (H2 + Casdoor stub): application/profile/policy create, edit, unique names,
+404s and 400s; profile and application delete cascading out of policies; policy profile replace (soft delete, no audit
+for a no-op, nothing changed on an unknown profile) and the user/project grant rule on top of it; the 409 for a policy
+in use; delegation tree rules (parent in tree, no duplicates, root not a child, root fixed under children), flag edit,
+delegated organisations (direct children, flags merged across delegations), branch removal, delegation delete; the
+Users organisation filter; `@RequiresAdmin` on every write and on no read. 114 tests in all.
+
+**Not verified:** real MySQL (the migration, legacy rows with NULL `is_deleted`, foreign keys), Casdoor, Tomcat 11, and
+the three pages in a browser (the SPA builds, but no page was opened).
