@@ -230,14 +230,14 @@ class UserManagerEndpointsTest {
 
     @Test
     void assignmentsAreReplacedWithSoftDeletesAndADefault() throws Exception {
-        casdoor.addUser("erin", "Erin", "demo3user");
+        casdoor.addUser("erin", "Erin", "demouser");
         Response r = users.assignments(ADMIN_SC, new UserEndpoint.Assignments("erin",
                 List.of(assignment(null, ORG, P1, false), assignment(null, ORG, P2, false)), "", POL_USER));
         assertEquals(200, r.getStatus());
         String erin = (String) body(r).get("userId");
-        assertEquals("demo3user", erin, "assignments are keyed by the Casdoor user id");
-        assertEquals(2, count("SELECT COUNT(*) FROM user_project WHERE user_id = 'demo3user'"));
-        assertEquals(1, count("SELECT COUNT(*) FROM user_application_policy WHERE user_id = 'demo3user'"));
+        assertEquals("demouser", erin, "assignments are keyed by the Casdoor user id");
+        assertEquals(2, count("SELECT COUNT(*) FROM user_project WHERE user_id = 'demouser'"));
+        assertEquals(1, count("SELECT COUNT(*) FROM user_application_policy WHERE user_id = 'demouser'"));
         assertTrue(casdoor.requests.stream().noneMatch(q -> q.contains("/api/update-user")), "nothing is written to Casdoor");
         @SuppressWarnings("unchecked")
         List<JsonUserProject> saved = (List<JsonUserProject>) body(r).get("projects");

@@ -78,7 +78,10 @@ async function login(): Promise<boolean> {
     return false
   }
 
-  sessionStorage.setItem('casdoor_return_path', window.location.pathname + window.location.search)
+  // After a logout Casdoor returns to the callback without a code: go to the start page after the next login, not there.
+  const onCallback = window.location.pathname.endsWith('/callback')
+  sessionStorage.setItem('casdoor_return_path',
+    onCallback ? getAppBasePath() : window.location.pathname + window.location.search)
 
   const redirectUri = getCallbackUrl()
   const state = generateState()
@@ -154,6 +157,17 @@ async function handleCallback(): Promise<boolean> {
   }
 }
 
+function clearTokens(): void {
+  if (refreshTimer) clearTimeout(refreshTimer)
+  accessToken = null
+  refreshToken = null
+  authenticated = false
+  localStorage.removeItem('casdoor_access_token')
+  localStorage.removeItem('casdoor_refresh_token')
+  localStorage.removeItem('casdoor_token_expiry')
+  sessionStorage.clear()
+}
+
 async function refreshAccessToken(): Promise<boolean> {
   if (!refreshToken) return false
 
@@ -180,7 +194,9 @@ async function refreshAccessToken(): Promise<boolean> {
     return true
   } catch (e) {
     console.error('Token refresh failed:', e)
-    CasdoorService.LogOut()
+    // Not LogOut(): Casdoor no longer accepts this token, so it would answer with an error instead of redirecting.
+    clearTokens()
+    await login()
     return false
   }
 }
@@ -189,8 +205,7 @@ function beginRefreshCycle(): void {
   if (refreshTimer) clearTimeout(refreshTimer)
   const delay = Math.max(tokenExpiry - Date.now() - 30000, 5000)
   refreshTimer = setTimeout(async () => {
-    await refreshAccessToken()
-    beginRefreshCycle()
+    if (await refreshAccessToken()) beginRefreshCycle()
   }, delay)
 }
 
@@ -234,21 +249,18 @@ const CasdoorService = {
   GetAccessToken: (): string | null => accessToken,
   GetRefreshToken: (): string | null => refreshToken,
 
+  // Ends the Casdoor session and returns to its login page. Casdoor only redirects back when it is given the token
+  // (which it then expires) and an address on the application's redirect list: the callback, which sends a browser
+  // without a token to the login page. Anything else leaves the user on Casdoor's raw JSON answer.
   LogOut: (): void => {
-    if (refreshTimer) clearTimeout(refreshTimer)
-    accessToken = null
-    refreshToken = null
-    authenticated = false
-    localStorage.removeItem('casdoor_access_token')
-    localStorage.removeItem('casdoor_refresh_token')
-    localStorage.removeItem('casdoor_token_expiry')
-    sessionStorage.clear()
+    const token = accessToken
+    clearTokens()
 
     loadConfig().then((cfg) => {
-      if (cfg?.endpoint) {
-        const redirectUri = encodeURIComponent(`${window.location.origin}${getAppBasePath()}`)
+      if (cfg?.endpoint && token) {
+        const params = new URLSearchParams({ id_token_hint: token, post_logout_redirect_uri: getCallbackUrl() })
         const logoutPath = cfg.logoutPath || '/api/logout'
-        window.location.href = `${cfg.endpoint}${logoutPath}?redirect_uri=${redirectUri}&client_id=${cfg.clientId}`
+        window.location.href = `${cfg.endpoint}${logoutPath}?${params.toString()}`
       } else {
         window.location.reload()
       }

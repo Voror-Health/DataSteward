@@ -140,6 +140,9 @@ registers `SystemEndpoint` only, with WADL off; everything else answers 404 ther
   writes, WADL and path tricks (`..`, `%2E%2E`, `;`, `//`) under `/public/` do not, and `/api/` still needs a
   token and works with one. Before the fix it failed with organisation data returned to an anonymous caller.
 - **Not verified:** a real Tomcat 11 with the real Casdoor valve.
+- **Logout** (2026-12-02): `/api/logout?id_token_hint=<access token>&post_logout_redirect_uri=<callback>`, which ends the
+  Casdoor session and returns to the login page. The earlier `redirect_uri` / `client_id` form left the user on Casdoor's
+  JSON answer. A failed token refresh goes to the login page instead of logging out.
 
 ## P0 status (scaffold)
 
@@ -345,7 +348,7 @@ Fixes the "high" items of `docs/datasteward-dsm-gap-analysis.md` (workspace `doc
 
 Covers gap-analysis items #15–#18 (`docs/datasteward-dsm-gap-analysis.md`) plus the Users page. Decisions (from the
 user): **DataSteward manages the Casdoor accounts**; **every UM table is keyed by the Casdoor user's own `id` field**
-(e.g. `demo3user`); **the role selector is ported**. Applications / policies / access-profile
+(e.g. `demouser`); **the role selector is ported**. Applications / policies / access-profile
 configuration and delegations are the second pass (2026-11-25, next section).
 
 **Identity.** `user_project`, `user_region`, `user_application_policy` and the project leads (`project.lead_user` /
