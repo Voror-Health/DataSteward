@@ -13,11 +13,9 @@
     the layout/menu is complete now, even though only Regions/Organisations work today.
 -->
 <template>
-  <div>
+  <div class="vr-shell">
     <Sidebar
       ref="sidebar"
-      text-style="font-size: 14px"
-      title-style="white-space: pre-line; font-size: 18px; margin-top:2px; min-width: 8rem; width: 8rem"
       tabindex="0"
       role="region"
       aria-label="sidebar"
@@ -27,16 +25,14 @@
       @pinned="pinSidebar"
     />
 
-    <NavBar :user-name="userName" :header-items="navbarItems" @toggle-sidebar="toggle">
-      <RoleSelector @selected-project-changed="onSelectedProjectChanged" />
-    </NavBar>
+    <div class="vr-main" :style="{ marginLeft: contentOffset + 'px' }">
+      <NavBar :user-name="userName" :header-items="navbarItems" @toggle-sidebar="toggle">
+        <RoleSelector @selected-project-changed="onSelectedProjectChanged" />
+      </NavBar>
 
-    <div
-      class="router-wrapper"
-      :style="{ margin: '10px 10px 0 ' + contentOffset + 'px' }"
-      style="height: calc(100vh - 80px)"
-    >
-      <RouterView style="height: 100%; margin-bottom: 10px" :key="viewKey + ':' + ((route.params.uuid as string) ?? route.path)" />
+      <div class="router-wrapper" style="padding: 12px; height: calc(100vh - var(--vr-topbar-h)); box-sizing: border-box">
+        <RouterView style="height: 100%" :key="viewKey + ':' + ((route.params.uuid as string) ?? route.path)" />
+      </div>
     </div>
     <Toast position="bottom-right" />
   </div>
@@ -52,7 +48,6 @@ import CasdoorService from '@/services/casdoor'
 import { hasCasdoorAdminRole } from '@/services/admin'
 import RoleSelector from '@/components/RoleSelector.vue'
 import { canView } from '@/services/userManager'
-import ThemeHelper from '@/services/themeHelper'
 import logo from '@/assets/dsm-sidebar-logo.png'
 
 const router = useRouter()
@@ -72,7 +67,7 @@ function onSelectedProjectChanged() {
 }
 
 const pinnedStored = localStorage.getItem('sidebarPinned') !== 'false'
-const contentOffset = ref(pinnedStored ? 270 : 70)
+const contentOffset = ref(pinnedStored ? 260 : 60)
 
 const navbarItems: NavBarItem[] = [
   {
@@ -183,7 +178,7 @@ function toggle() {
 
 function pinSidebar() {
   const pinned = localStorage.getItem('sidebarPinned') !== 'false'
-  contentOffset.value = pinned ? 270 : 70
+  contentOffset.value = pinned ? 260 : 60
 }
 
 function updateContentOffset() {
@@ -191,7 +186,7 @@ function updateContentOffset() {
     contentOffset.value = 0
   } else {
     const pinned = localStorage.getItem('sidebarPinned') !== 'false'
-    contentOffset.value = pinned ? 270 : 70
+    contentOffset.value = pinned ? 260 : 60
   }
 }
 
@@ -200,7 +195,6 @@ function handleResize() {
 }
 
 onMounted(() => {
-  ThemeHelper.init()
   window.addEventListener('resize', handleResize)
   updateContentOffset()
   userName.value = CasdoorService.GetUserName()
@@ -212,6 +206,6 @@ onBeforeUnmount(() => {
 
 <style>
 html {
-  background-color: var(--p-surface-100);
+  background-color: var(--vr-bg);
 }
 </style>

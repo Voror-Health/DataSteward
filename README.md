@@ -80,6 +80,15 @@ npm install
 npm run dev      # :3100, proxies /api → http://localhost:8080
 ```
 
+## Theme (Voror look, 2026-12-07)
+
+The front end uses the shared Voror theme (canonical copy `D:\VHP\voror\themes\ui`; its README has the design and the
+classes): navy and white in light mode, navy-black in dark mode, Lato, and a Light / Dark / System choice in the
+profile menu (stored as `vr-theme` in localStorage, shared with the other VHP apps on the same host). `src/theme/`
+is a copy: change `D:\VHP\voror\themes\ui` and run `D:\VHP\voror\themes\sync.sh`. Replaces the original DSM theme (light blue, dark indigo/maroon) and `services/themeHelper.ts`; the earlier `dsm-user-theme` choice carries over. The Casdoor sign-in theme in `frontend/casdoor theme/` is unchanged.
+`theme-preview.html` (dev server only) shows the real menu and top bar with sample data and no login, for checking
+both themes. Not checked against the real back end, Casdoor or Tomcat.
+
 ## Deploy & smoke-test (MVP)
 
 1. **MySQL:** load `database/mysql/datasteward/*.sql` (creates the `datasteward` DB).

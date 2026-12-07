@@ -5,56 +5,63 @@
     into DataSteward yet (P3/P6), so every item is always clickable. Items whose route isn't
     built yet show a toast instead of navigating (see `unavailable()`), replacing the
     original's `noAccess()` toast — same UX pattern, different reason.
+  - Voror theme (2026-12-07): navy sidebar with the network motif, active item highlighted (detail pages light
+    up their list's entry), styles from theme/voror-theme.css. Same hover-to-open and pin behaviour.
 -->
 <template>
   <aside
     id="sidebar"
+    class="vr-sidebar"
+    :class="{ collapsed: sidebarWidth < maxWidth }"
     :style="{ width: sidebarWidth + 'px' }"
     @mouseover="openMenu"
     @mouseleave="closeMenu"
   >
-    <div class="header">
-      <div class="logo">
-        <img :src="logoSrc" alt="App Logo" />
+    <div class="vr-sidebar-brand">
+      <img v-if="logoSrc" :src="logoSrc" alt="" />
+      <div class="vr-brand-text">
+        <span class="vr-brand-name">{{ title }}</span>
+        <span class="vr-brand-org">Voror Health</span>
       </div>
-      <div class="title">
-        <h2 :style="titleStyle">{{ title }}</h2>
-        <ToggleButton
-          v-model="pinned"
-          aria-label="pin-sidebar"
-          class="pinButton"
-          role="checkbox"
-          onLabel=""
-          offLabel=""
-          onIcon="fa-solid fa-thumbtack"
-          offIcon="fa-solid fa-thumbtack"
-        />
-      </div>
+      <button
+        type="button"
+        class="pin-button"
+        :class="{ pinned }"
+        role="checkbox"
+        :aria-checked="pinned"
+        aria-label="pin-sidebar"
+        :title="pinned ? 'Unpin the menu' : 'Keep the menu open'"
+        @click="pinned = !pinned"
+      >
+        <i class="fa-solid fa-thumbtack"></i>
+      </button>
     </div>
-    <div class="content">
-      <ul>
-        <li
-          v-for="item in items"
-          :key="item.label"
-          :data-cy="`sidebar-${item.label}`"
-          role="button"
-          @click="item.available ? item.command() : unavailable()"
-        >
-          <div style="width: 60px">
-            <i :class="item.icon"></i>
-          </div>
-          <div style="width: 200px; margin: 0 0 0 6px">
-            <p :style="textStyle">{{ item.label }}</p>
-          </div>
-        </li>
-      </ul>
+    <ul class="vr-nav">
+      <li
+        v-for="item in items"
+        :key="item.label"
+        class="vr-nav-item"
+        :class="{ active: isActive(item), unavailable: !item.available }"
+        :data-cy="`sidebar-${item.label}`"
+        :title="sidebarWidth < maxWidth ? item.label : undefined"
+        role="button"
+        tabindex="0"
+        @click="item.available ? item.command() : unavailable()"
+        @keydown.enter="item.available ? item.command() : unavailable()"
+      >
+        <i :class="item.icon"></i>
+        <span :style="textStyle">{{ item.label }}</span>
+      </li>
+    </ul>
+    <div class="vr-sidebar-footer">
+      <i class="fa-solid fa-code-branch"></i>Voror Health Platform · open source
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import ToggleButton from 'primevue/togglebutton'
+import { useRoute } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
 
 export interface SidebarItem {
@@ -84,6 +91,24 @@ const props = withDefaults(
 const emit = defineEmits<{ pinned: []; toggled: [] }>()
 
 const toast = useToast()
+const route = useRoute()
+
+// detail pages light up the list they belong to
+const parentRoute: Record<string, string> = {
+  RegionDetail: 'Regions',
+  OrganisationDetail: 'Organisations',
+  DataSharingDetails: 'Dsas',
+  DataProcessingDetails: 'Dpas',
+  CohortDetails: 'Cohorts',
+  DataSetDetails: 'DataSets',
+  ProjectDetails: 'Projects',
+}
+
+function isActive(item: SidebarItem): boolean {
+  if (!item.routeName) return false
+  const name = String(route.name ?? '')
+  return name === item.routeName || parentRoute[name] === item.routeName
+}
 
 const pinnedStored = localStorage.getItem('sidebarPinned') !== 'false'
 const minWidth = ref(60)
@@ -139,100 +164,59 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
 })
 
+void props
 defineExpose({ openMenu })
 </script>
 
 <style scoped>
 #sidebar {
   position: fixed;
-  height: 103vh;
-  overflow: hidden;
-  background-color: var(--voror-primary);
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-x: hidden;
   overflow-y: auto;
   white-space: nowrap;
-  transition: all 0.15s ease;
-  color: white;
+  transition: width 0.15s ease;
   z-index: 1000;
 }
-.header {
-  background-color: var(--voror-secondary);
-  margin: 5px 0 0 0;
-  padding: 0;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  color: white;
+/* collapsed to icons: centre the icons and drop the text */
+.collapsed .vr-sidebar-brand {
+  padding: 0 0 0 13px;
 }
-.logo {
-  width: 60px;
-  min-width: 60px;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.collapsed .vr-nav-item {
+  margin: 1px 6px;
+  padding: 0 0 0 11px;
 }
-.logo img {
-  width: 3rem;
-  color: white;
+.collapsed .vr-brand-text,
+.collapsed .pin-button,
+.collapsed .vr-nav-item span,
+.collapsed .vr-sidebar-footer {
+  visibility: hidden;
 }
-.title {
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  text-align: left;
-  overflow: hidden;
-}
-.content {
-  background-color: var(--voror-primary);
-}
-i {
-  font-size: 2.5rem;
-}
-li {
-  list-style-type: none;
-  display: flex;
-  padding: 1.166vh 0;
-  margin: 0;
+.pin-button {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
   cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transform: rotate(45deg);
 }
-li:hover {
-  background-color: var(--voror-primary-hover);
+.pin-button:hover {
+  background: var(--vr-sidebar-hover);
+  color: #fff;
 }
-li i {
-  margin: 0 20px;
-  padding: 0;
-  font-size: 1.2rem;
-}
-li p {
-  padding: 0;
-  margin: 3px 0 0 0;
-  white-space: nowrap;
-  text-align: left;
-}
-ul {
-  padding: 0;
-  margin: 0;
-}
-.pinButton {
-  width: 32px;
-  height: 32px;
-  margin: 10px 0 0 16px;
-  display: block;
-}
-.pinButton :deep(.p-togglebutton-label) {
-  display: none;
-}
-.pinButton :deep(.p-button-icon) {
-  color: white !important;
-  font-size: 1rem;
-}
-.pinButton i {
-  color: white !important;
+.pin-button.pinned {
+  color: var(--vr-sidebar-indicator);
+  transform: none;
 }
 @media (max-width: 768px) {
-  .pinButton {
+  .pin-button {
     display: none;
   }
 }

@@ -1,72 +1,100 @@
 @import '@fortawesome/fontawesome-free/css/all.css';
-
-/* Variable-font files carried over from the original DataSharingManager Vue3 theme
-   (Original/DataSharingManager-master, VUE/frontend-vue3/dist/themes, both aura
-   variants ship the same two font files under their own fonts subfolder). */
-@font-face {
-  font-family: "Inter var";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("./assets/fonts/Inter-roman.var.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Inter var";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("./assets/fonts/Inter-italic.var.woff2") format("woff2-variations");
-}
-
-/* App-chrome brand colors (Sidebar/NavBar backgrounds) — a distinct layer from PrimeVue's
-   own component primary color (set via the DataStewardPreset in main.ts). Carried over
-   verbatim from the original DataSharingManager Vue3 src/style.css. Note dark mode here is
-   wine/maroon, NOT the indigo used for PrimeVue's dark-mode primary — two separate palettes
-   by original design, not a mistake. */
-:root {
-  --voror-primary: #5a7999;
-  --voror-primary-hover: #4a6989;
-  --voror-secondary: #04466b;
-  --sidebar-text: #ffffff;
-}
-.p-dark {
-  --voror-primary: #6b0546;
-  --voror-secondary: #3b0016;
-  --voror-primary-hover: #670041;
-}
+/* Voror theme: fonts, light/dark tokens (--vr-*), sidebar / top bar / page header styles.
+   Canonical copy in D:\VHP\voror\themes\ui (D:\VHP\voror\themes\sync.sh); PrimeVue's colours come from theme/voror-preset.ts. */
+@import './theme/voror-theme.css';
 
 html,
 body {
-  padding: 0;
-  margin: 0;
   overflow-x: hidden;
 }
 
 #app {
-  font-family: "Inter var", Lato, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #04466b;
-  margin-top: 60px;
+  color: var(--vr-text);
 }
 
+/* the content column to the right of the fixed sidebar */
+.vr-main {
+  min-width: 0;
+  transition: margin-left 0.15s ease;
+}
+
+/* The wrapper has a fixed height (viewport minus the top bar, App.vue), so it must scroll itself: with
+   overflow hidden, any page taller than the window was cut off with no scroll bar. */
 .router-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Page cards (from the original DataSharingManager style.css, lost in the port). A list page's card fills the
+   page and its table scrolls inside it (scroll-height="flex"). A details page's card grows with its content, so
+   the tab tables stay inside the card's rounded border and .router-wrapper scrolls the page; the inline
+   height: 100% that App.vue puts on every view is overridden for them. */
+.dsm-full-height-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dsm-full-height-card .p-card-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dsm-full-height-card .p-card-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 12px;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.dsm-full-height-card.dsm-details-view {
+  height: auto !important;
+  min-height: 100%;
+  overflow: visible;
+}
+.dsm-full-height-card.dsm-details-view .p-card-body,
+.dsm-full-height-card.dsm-details-view .p-card-content {
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+.dsm-flex-table-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
 }
 
-.header {
-  width: 101%;
-  min-width: 100%;
-  margin: -64px 0 0 -8px;
-  overflow: hidden;
-  color: #04466b;
-  outline: lightgray double 1px;
+/* Add / edit dialogs (also from the original style.css) */
+.dsm-fixed-dialog {
+  width: 70vw !important;
+  min-width: 600px;
+  max-width: 95vw;
+  display: flex;
+  flex-direction: column;
+}
+.dsm-fixed-dialog .p-dialog-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+.dialog-confirmation {
+  width: auto !important;
 }
 
 @media (max-width: 1200px) {
-  .router-wrapper {
-    overflow-y: auto;
-    overflow-x: hidden;
+  .dsm-full-height-card:not(.dsm-details-view) {
+    height: 600px !important;
+    margin-bottom: 2rem;
+  }
+  .dsm-fixed-dialog {
+    width: 95vw !important;
+    min-width: 0;
+    height: 90vh !important;
   }
 }
 
@@ -79,8 +107,9 @@ body {
   min-width: 0;
 }
 .dsm-field > label {
-  font-weight: 600;
-  font-size: 0.875rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--vr-text-muted);
 }
 
 /* Details form at the top of an agreement page: four columns, two on tablets, one on phones. */
@@ -97,7 +126,7 @@ body {
   width: 100%;
 }
 .dsm-editor-grid .req {
-  color: red;
+  color: var(--vr-danger);
 }
 @media (max-width: 900px) {
   .dsm-editor-grid {
@@ -114,4 +143,18 @@ body {
 }
 .dsm-editor-grid .span-full {
   grid-column: 1 / -1;
+}
+
+/* PrimeVue cards as the page surface: soft border and shadow in both themes */
+.p-card {
+  border: 1px solid var(--vr-border);
+  box-shadow: var(--vr-shadow-sm) !important;
+  border-radius: var(--vr-radius) !important;
+}
+.p-datatable .p-datatable-thead > tr > th {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--vr-text-muted);
+  background: var(--vr-surface-2);
 }

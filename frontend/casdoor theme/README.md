@@ -1,26 +1,33 @@
 # Casdoor sign-in theme (VHP)
 
-Gives Casdoor's sign-in page the DataSteward / Record Viewer look instead of Casdoor's own:
+Gives Casdoor's sign-in page the look of the VHP apps (the Voror theme, `D:\VHP\voror\themes\ui`,
+2026-12-07) instead of Casdoor's own:
 
-- navy `#04466b` and slate `#5a7999`, the Inter font, the VHP tree logo;
-- on wide screens (1024 px and up), a navy side panel ("Voror Health Platform") next to a white "Sign in" form;
-- on phones, the form alone on white with the navy logo above it;
+- navy `#04466b` and white in light mode, navy-black in dark mode (Casdoor's light/dark toggle), Lato, the VHP tree
+  logo and the network motif;
+- a navy band across the top of the page, with the "Sign in" card on it;
+- on wide screens (1024 px and up), a navy side panel ("Voror Health Platform") next to the form;
+- on phones, the form alone on white (navy-black in dark mode) with the logo above it;
 - the footer "Voror Health Platform · Voror Health Technologies Ltd" instead of "Powered by Casdoor";
 - Password as the only sign-in method (no Code / WebAuthn / Face ID tabs).
 
 It is all Casdoor configuration: application and organisation fields plus a few static files. Casdoor itself is not
 modified, and users, roles, secrets and tokens are not touched. The vhp-demo test system applies the same files on
-install (`vhp-demo/templates/casdoor-brand/`, `vhp-demo/tools/casdoor-theme.sh`). Keep the two copies the same when
-you change one.
+install (`vhp-demo/templates/casdoor-brand/`, `vhp-demo/tools/casdoor-theme.sh`).
 
-Checked on Casdoor **v4.26.0** (the vhp-demo Docker box, 2026-12-02): desktop light and dark, phone, and the
-forgot-password page.
+The canonical copy is `D:\VHP\voror\themes\casdoor`: change the files there and run `D:\VHP\voror\themes\sync.sh`, which copies
+them into `vhp-datasteward/frontend/casdoor theme/` and `vhp-demo/templates/casdoor-brand/`. Don't edit those copies.
+
+The first version (navy and slate, Inter) was checked on Casdoor **v4.26.0** (the vhp-demo Docker box, 2026-12-02):
+desktop light and dark, phone, and the forgot-password page. The Voror restyle (2026-12-07) sets Casdoor's own colour
+variables (shadcn `--primary`, `--card`, `--border`..., read from the v4.26 stylesheet) and keeps the same class
+names; it has **not yet been checked on a real Casdoor page** (step 3).
 
 ## What is in this folder
 
 | File | What it is |
 |---|---|
-| `brand/` | files to serve over https: `vhp-logo-navy.png` (logo), `vhp-logo-white.png` (side panel, dark mode), `favicon.png`, `Inter-roman.var.woff2` |
+| `brand/` | files to serve over https: `vhp-logo-navy.png` (logo), `vhp-logo-white.png` (side panel, dark mode), `favicon.png`, Lato `lato-latin-{300,400,700}-normal.woff2` (SIL Open Font License, `Lato-OFL.txt`) |
 | `form.css` | the stylesheet: Casdoor's **Form CSS** and **Form CSS (mobile)** |
 | `side.html` | the side panel: **Form side HTML** |
 | `footer.html` | the footer: **Footer HTML** |
@@ -109,8 +116,9 @@ Open any app's sign-in (for example DataSteward, which sends you to Casdoor) or
 `https://<casdoor host>[:port]/login/<organisation>`, and do a hard refresh:
 
 - side panel with the white logo at 1024 px and wider, form only on a narrow window;
-- "Sign in" heading once, only the Password form, navy Sign In button, VHP footer;
-- the light/dark toggle at the top right: the card stays white in dark mode;
+- "Sign in" heading once (Lato Light), only the Password form, navy Sign In button, VHP footer;
+- the light/dark toggle at the top right: in dark mode the page and the card turn navy-black, the fields and links
+  stay readable and the button turns sky blue;
 - *Forgot password?* opens a page with the same look and no "Sign in" heading;
 - sign in for real once, and check that a service still gets a token (the OAuth password grant does not depend on
   the sign-in methods, but check anyway).

@@ -1,32 +1,71 @@
-<!-- Ported from the original DataSharingManager Vue3 src/components/NavBar.vue. -->
+<!--
+  Ported from the original DataSharingManager Vue3 src/components/NavBar.vue.
+  Voror theme (2026-12-07): sticky top bar (theme/voror-theme.css), a light/dark quick toggle, and the profile menu
+  offers Light / Dark / System (theme/voror-theme-mode.ts; the choice is shared with the other VHP apps on this host).
+-->
 <template>
-  <div class="header" style="background-color: var(--p-surface-0); padding-right: 8px">
-    <Button text aria-label="toggle sidebar" class="toggle-sidebar" @click="$emit('toggleSidebar')">
-      &#9776;
-    </Button>
-    <div class="header-right">
-      <slot />
-      <div class="profile-wrapper" @click.outside="showTheme = false">
-        <Button ref="profileBtn" text aria-label="profile" @click="showTheme = !showTheme">
-          <i style="padding: 8px 8px 6px 0; font-size: 18px" class="fa-solid fa-user"></i>
-          <div v-if="userName">Hi {{ userName }}</div>
-        </Button>
-        <div v-if="showTheme" class="theme-dropdown">
-          <SelectButton v-model="viewMode" :options="viewModeOptions" />
+  <header class="vr-topbar">
+    <button type="button" class="vr-icon-btn toggle-sidebar" aria-label="toggle sidebar" @click="$emit('toggleSidebar')">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <span class="vr-spacer"></span>
+    <slot />
+    <button
+      type="button"
+      class="vr-icon-btn"
+      :aria-label="dark ? 'Switch to light theme' : 'Switch to dark theme'"
+      :title="dark ? 'Light theme' : 'Dark theme'"
+      @click="toggleDark"
+    >
+      <i :class="dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
+    </button>
+    <div ref="profileWrapper" class="profile-wrapper">
+      <button type="button" class="vr-icon-btn vr-user" aria-label="profile" @click="showTheme = !showTheme">
+        <span class="vr-avatar">{{ initials }}</span>
+        <span v-if="userName" class="vr-user-name">{{ userName }}</span>
+        <i class="fa-solid fa-chevron-down caret"></i>
+      </button>
+      <div v-if="showTheme" class="vr-popover">
+        <span class="vr-popover-label">Theme</span>
+        <div class="vr-theme-switch" role="group" aria-label="Theme">
+          <button
+            v-for="o in THEME_OPTIONS"
+            :key="o.mode"
+            type="button"
+            :aria-pressed="mode === o.mode"
+            @click="choose(o.mode)"
+          >
+            <i :class="o.icon"></i>{{ o.label }}
+          </button>
         </div>
       </div>
-      <Button v-for="item in headerItems" :id="item.name" :key="item.name" text @click="item.command">
-        <i style="padding: 8px 0 6px 0; font-size: 18px" :class="item.icon"></i>
-      </Button>
     </div>
-  </div>
+    <button
+      v-for="item in headerItems"
+      :id="item.name"
+      :key="item.name"
+      type="button"
+      class="vr-icon-btn"
+      :title="item.name"
+      :aria-label="item.name"
+      @click="item.command"
+    >
+      <i :class="item.icon"></i>
+    </button>
+  </header>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue'
-import Button from 'primevue/button'
-import SelectButton from 'primevue/selectbutton'
-import ThemeHelper, { type ThemeMode } from '@/services/themeHelper'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import {
+  THEME_OPTIONS,
+  getThemeMode,
+  isDark,
+  onThemeChange,
+  setThemeMode,
+  toggleDark,
+  type ThemeMode,
+} from '@/theme/voror-theme-mode'
 
 export interface NavBarItem {
   name: string
@@ -34,7 +73,7 @@ export interface NavBarItem {
   command: () => void
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     headerItems?: NavBarItem[]
     userName?: string | null
@@ -48,55 +87,55 @@ withDefaults(
 defineEmits<{ toggleSidebar: [] }>()
 
 const showTheme = ref(false)
-const viewMode = ref<ThemeMode>('Light')
-const viewModeOptions: ThemeMode[] = ['Light', 'Dark']
+const profileWrapper = ref<HTMLElement>()
+const mode = ref<ThemeMode>(getThemeMode())
+const dark = ref(isDark())
 
-watch(viewMode, (mode) => {
-  ThemeHelper.switchTheme(mode)
-  showTheme.value = false
+const initials = computed(() => {
+  const n = (props.userName ?? '').trim()
+  if (!n) return '?'
+  const parts = n.split(/[\s._-]+/).filter(Boolean)
+  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()
 })
 
-onMounted(() => {
-  const stored = localStorage.getItem(ThemeHelper.STORAGE_KEY) as ThemeMode | null
-  if (stored) viewMode.value = stored
+function choose(m: ThemeMode) {
+  setThemeMode(m)
+  showTheme.value = false
+}
+
+const stopListening = onThemeChange((d, m) => {
+  dark.value = d
+  mode.value = m
+})
+
+function onDocumentClick(e: MouseEvent) {
+  if (showTheme.value && profileWrapper.value && !profileWrapper.value.contains(e.target as Node)) {
+    showTheme.value = false
+  }
+}
+
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocumentClick)
+  stopListening()
 })
 </script>
 
 <style scoped>
-.header {
-  width: 101%;
-  min-width: 100%;
-  margin: -64px 0 0 -8px;
-  overflow: hidden;
-  color: #04466b;
-  outline: lightgray double 1px;
-}
-.header-right {
-  float: right;
-}
-.toggle-sidebar {
-  float: left;
-  display: none;
-}
 .profile-wrapper {
   position: relative;
   display: inline-block;
 }
-.theme-dropdown {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background-color: var(--p-surface-0);
-  border: 1px solid var(--p-surface-200);
-  border-radius: 6px;
-  padding: 8px;
-  z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+.caret {
+  font-size: 0.7rem !important;
+  opacity: 0.6;
+}
+.toggle-sidebar {
+  display: none;
 }
 @media (max-width: 768px) {
   .toggle-sidebar {
-    font-size: 1.4rem;
-    display: block;
+    display: inline-flex;
   }
 }
 </style>

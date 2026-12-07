@@ -1,1 +1,0 @@
-import{N as s}from"./index-UjrVUMg3.js";const e=["vhp_ui_admin","datasteward_admin"];function i(){const a=s.GetRoles();return a===null||a.some(n=>e.includes(n))}function d(a,n){var t;return((t=a==null?void 0:a.response)==null?void 0:t.status)===403?`Only DataSteward admins can change ${n}.`:"The change was not saved."}export{i,d as w};
