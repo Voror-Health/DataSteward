@@ -135,6 +135,15 @@ public class ProjectDal {
         if (p.getProjectTypeId() == null || p.getProjectTypeId() != DISTRIBUTION_PROJECT_TYPE) {
             return false;
         }
+        return isActiveProject(p, today);
+    }
+
+    /**
+     * The legacy DSM rule for an active project of any type ({@code RdbmsCoreProjectDal.isProjectActive}, used by
+     * {@code getPublishersForProjectWithActiveCheck}; added for vhp-getrecord-api 2026-12-07): active status,
+     * started on or before {@code today}, ending after {@code today} (or open-ended), and authorised.
+     */
+    public static boolean isActiveProject(JsonProject p, LocalDate today) {
         if (p.getProjectStatusId() == null || p.getProjectStatusId() != ACTIVE_STATUS) {
             return false;
         }

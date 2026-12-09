@@ -209,6 +209,53 @@ function beginRefreshCycle(): void {
   }, delay)
 }
 
+// A token can look valid here (its stored expiry is in the future) and still be refused by the API: Casdoor was
+// reset or rebuilt (new signing certificate), the session was ended elsewhere, or the token was saved by an older
+// sign-in. Without this the app kept sending that token from localStorage and every call failed with 401 until the
+// stored expiry passed (Opera GX, 2026-12-07). One recovery runs at a time; concurrent 401s share it.
+let recovery: Promise<boolean> | null = null
+const RELOGIN_KEY = 'casdoor_relogin_at'
+
+async function recoverFromUnauthorized(): Promise<boolean> {
+  if (!recovery) {
+    recovery = (async () => {
+      if (refreshToken) {
+        try {
+          const response = await fetch(`${getAppBasePath()}public/system/auth-token`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ grantType: 'refresh_token', refreshToken }),
+          })
+          if (response.ok) {
+            const tokens = await response.json()
+            accessToken = tokens.access_token
+            refreshToken = tokens.refresh_token || refreshToken
+            tokenExpiry = Date.now() + tokens.expires_in * 1000
+            localStorage.setItem('casdoor_access_token', tokens.access_token)
+            localStorage.setItem('casdoor_refresh_token', refreshToken!)
+            localStorage.setItem('casdoor_token_expiry', tokenExpiry.toString())
+            beginRefreshCycle()
+            return true
+          }
+        } catch (e) {
+          console.error('Token refresh after 401 failed:', e)
+        }
+      }
+      // Sign in again, but at most once a minute: if a fresh token is refused too (e.g. the API's Casdoor settings
+      // are wrong), redirecting every time would loop between the app and Casdoor.
+      const last = parseInt(localStorage.getItem(RELOGIN_KEY) || '0')
+      if (Date.now() - last < 60000) return false
+      localStorage.setItem(RELOGIN_KEY, Date.now().toString())
+      clearTokens()
+      await login()
+      return false
+    })().finally(() => {
+      recovery = null
+    })
+  }
+  return recovery
+}
+
 interface CallbackOneParam<T1 = void, T2 = void> {
   (param1: T1): T2
 }
@@ -247,6 +294,8 @@ const CasdoorService = {
   },
 
   GetAccessToken: (): string | null => accessToken,
+  /** After a 401 from the API: refresh the token (true: retry the request) or start a new sign-in (false). */
+  recoverFromUnauthorized,
   GetRefreshToken: (): string | null => refreshToken,
 
   // Ends the Casdoor session and returns to its login page. Casdoor only redirects back when it is given the token

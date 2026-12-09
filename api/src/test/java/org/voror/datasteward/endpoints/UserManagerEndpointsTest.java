@@ -371,6 +371,59 @@ class UserManagerEndpointsTest {
         }
     }
 
+    // ------------------------------------------------------------------ vhp-getrecord-api
+
+    @Test
+    void recordAccessGivesApplicationAccessAndEachProjectsDatabaseAndPublishers() throws Exception {
+        String pub1 = "00000000-0000-0000-0000-0000000000b1";
+        String pub2 = "00000000-0000-0000-0000-0000000000b2";
+        exec("INSERT INTO organisation (uuid, name, ods_code, is_service, type, active) VALUES (?, 'Pub One', 'PUB01', 0, 0, 1)", pub1);
+        exec("INSERT INTO organisation (uuid, name, ods_code, is_service, type, active) VALUES (?, 'Pub Two', 'PUB02', 0, 0, 1)", pub2);
+        // P1: active (status 0, started, open-ended, authorised); P2: authorised but ended yesterday
+        exec("UPDATE project SET config_name = 'subscriber_gp', start_date = DATEADD('DAY', -30, CURRENT_DATE),"
+                + " authorised_by = 'ds-admin', authorised_date = CURRENT_TIMESTAMP WHERE uuid = ?", P1);
+        exec("UPDATE project SET config_name = 'subscriber_acute', start_date = DATEADD('DAY', -30, CURRENT_DATE),"
+                + " end_date = DATEADD('DAY', -1, CURRENT_DATE), authorised_by = 'ds-admin', authorised_date = CURRENT_TIMESTAMP"
+                + " WHERE uuid = ?", P2);
+        for (String[] m : new String[][]{{pub1, P1}, {pub2, P1}, {pub1, P2}}) {
+            exec("INSERT INTO master_mapping (child_uuid, child_map_type_id, parent_uuid, parent_map_type_id, is_default)"
+                    + " VALUES (?, 8, ?, 14, 0)", m[0], m[1]);
+        }
+        casdoor.addUser("frank", "Frank F", FRANK);
+        casdoor.addUser("gina", "Gina G", "22222222-2222-3333-4444-555555555555");
+        exec("INSERT INTO user_application_policy (user_id, application_policy_id) VALUES (?, ?)", FRANK, POL_ADMIN);
+        // two assignments to P1 (different organisations in the original UM): listed once
+        exec("INSERT INTO user_project (id, user_id, organisation_id, project_id, is_default, is_deleted) VALUES ('up1', ?, ?, ?, 1, 0)", FRANK, ORG, P1);
+        exec("INSERT INTO user_project (id, user_id, organisation_id, project_id, is_default, is_deleted) VALUES ('up3', ?, 'other-org', ?, 0, 0)", FRANK, P1);
+        exec("INSERT INTO user_project (id, user_id, organisation_id, project_id, is_default, is_deleted) VALUES ('up2', ?, ?, ?, 0, 0)", FRANK, ORG, P2);
+        exec("INSERT INTO user_project (id, user_id, organisation_id, project_id, is_default, is_deleted) VALUES ('up4', ?, ?, 'gone-project', 0, 0)", FRANK, ORG);
+
+        UserAccessEndpoint access = new UserAccessEndpoint();
+        SecurityContext service = as("getrecord-service", "vhp_service");
+
+        Map<String, Object> frank = body(access.recordAccess(service, "frank", "other-app"));
+        assertEquals(FRANK, frank.get("userId"));
+        assertEquals(Boolean.TRUE, frank.get("applicationAccess"), "the Admin policy has an other-app profile");
+        assertEquals(Boolean.FALSE, body(access.recordAccess(service, "frank", "no-such-app")).get("applicationAccess"));
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> projects = (List<Map<String, Object>>) frank.get("projects");
+        assertEquals(List.of(P1, P2), projects.stream().map(p -> p.get("projectId")).toList(),
+                "each project once, unknown projects left out");
+        assertEquals("subscriber_gp", projects.get(0).get("configName"));
+        assertEquals(Boolean.TRUE, projects.get(0).get("active"));
+        assertEquals(Set.of("PUB01", "PUB02"), Set.copyOf((List<?>) projects.get(0).get("publishers")));
+        assertEquals("subscriber_acute", projects.get(1).get("configName"));
+        assertEquals(Boolean.FALSE, projects.get(1).get("active"), "ended yesterday");
+        assertEquals(List.of(), projects.get(1).get("publishers"), "no publishers for an inactive project");
+
+        Map<String, Object> gina = body(access.recordAccess(service, "gina", "other-app"));
+        assertEquals(Boolean.FALSE, gina.get("applicationAccess"), "no application policy");
+        assertEquals(List.of(), gina.get("projects"));
+
+        assertEquals(404, access.recordAccess(service, "nobody", "other-app").getStatus());
+        assertEquals(400, access.recordAccess(service, "frank", " ").getStatus());
+    }
+
     // ------------------------------------------------------------------ project tabs
 
     @Test

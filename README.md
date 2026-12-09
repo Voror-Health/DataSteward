@@ -177,10 +177,18 @@ Later phases:
 | `GET /machine-api/project?uuid=<uuid>` | vhp-recordviewer (which subscriber database a project's patients are in) | the project JSON (with `configName`); 404 if unknown. Existing endpoint, any signed-in caller |
 | `GET /machine-api/userAccess/profile?name=<casdoor name>&application=<UM app>` | vhp-recordviewer role selector and per-project access check (replaces common/api `/userManager/getUserProfile`, `getProjects`) | `{name, userId, displayName, firstName, lastName, email, application, projects: [JsonUserProject with accessProfiles for that application]}`; 404 if Casdoor has no such user. **`vhp_service` only** (`@RequiresAdmin`), since it answers for any user |
 | `POST /machine-api/userAccess/defaultProject?name=&userProjectId=` | vhp-recordviewer (`/userManager/setDefaultProject`) | 200; 404 if it isn't one of that user's assignments. **`vhp_service` only** |
+| `GET /machine-api/userAccess/recordAccess?name=<casdoor name>&application=<UM app>` | vhp-getrecord-api (replaces `UserCache.getExternalUserApplicationAccess`, `getUserProjectForUserId`, `ProjectCache.getProjectDetails` and `getAllPublishersForValidProject(projectId, true)`) | `{name, userId, application, applicationAccess, projects: [{projectId, projectName, configName, active, publishers: [ODS codes, empty unless active]}]}`, each project once; 404 if Casdoor has no such user. **`vhp_service` only** |
 
 `userAccess` (`endpoints/UserAccessEndpoint`, added 2026-11-25) uses the same rule as `/me/profile`
 (`MeEndpoint.projectsWithAccess`: the project policy's access profiles that the user's own policy also has, for the named
 UM application). Tested in `UserManagerEndpointsTest.userAccessGivesTheNamedUsersProfilesForTheNamedApplication`.
+
+`recordAccess` (added 2026-12-07) keeps the legacy rules of what it replaces: `applicationAccess` is true when the
+user's **own** application policy has any access profile of the application (the project policy doesn't matter), and
+`active` is the legacy `RdbmsCoreProjectDal.isProjectActive` (`ProjectDal.isActiveProject`: status 0, started on or
+before today, ending after today or open-ended, authorised; any project type). Publishers are the project's
+PROJECT→PUBLISHER `master_mapping` children. Tested in
+`UserManagerEndpointsTest.recordAccessGivesApplicationAccessAndEachProjectsDatabaseAndPublishers`.
 
 `distributionProjects` follows the legacy DSM rule (`RdbmsCoreProjectDal.getValidDistributionProjectsForPublisher`):
 the first organisation with exactly that ODS code, its PUBLISHER→PROJECT `master_mapping` rows, then only projects
@@ -509,3 +517,14 @@ Users organisation filter; `@RequiresAdmin` on every write and on no read. 114 t
 
 **Not verified:** real MySQL (the migration, legacy rows with NULL `is_deleted`, foreign keys), Casdoor, Tomcat 11, and
 the three pages in a browser (the SPA builds, but no page was opened).
+
+## 2026-12-07: `userAccess/recordAccess` for vhp-getrecord-api
+
+`GET /machine-api/userAccess/recordAccess?name=&application=` (`UserAccessEndpoint.recordAccess`, `vhp_service` only)
+answers in one call the User Manager and DSM questions the GetRecord API used to ask of common core's `UserCache` /
+`ProjectCache`: whether the user's own application policy grants a profile of the application, and each assigned
+project's `configName`, `active` flag and publisher ODS codes (see "Machine API" above). `ProjectDal.isActiveProject`
+is the legacy `isProjectActive` rule; `isValidDistributionProject` now calls it after its project-type check (same
+result as before). No schema change. 115 tests in all.
+
+**Not verified:** real MySQL, Casdoor, or a call from the deployed GetRecord API.

@@ -15,7 +15,18 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// A 401 means the API refused the token (see recoverFromUnauthorized in casdoor.ts): refresh it and retry the
+// request once; if it can't be refreshed, casdoor.ts sends the browser to sign in again.
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(error),
+  async (error) => {
+    const config = error.config
+    if (error.response?.status === 401 && config && !config._retriedAfter401) {
+      config._retriedAfter401 = true
+      if (await CasdoorService.recoverFromUnauthorized()) {
+        return api.request(config)
+      }
+    }
+    return Promise.reject(error)
+  },
 )

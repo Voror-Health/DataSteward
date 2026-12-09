@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.voror.datasteward.web.PublicPathTest" time="3.675" tests="23" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.voror.datasteward.web.PublicPathTest" time="3.595" tests="23" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -16,7 +16,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="GB"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin"/>
-    <property name="sun.java.command" value="C:\Users\Sophie\AppData\Local\Temp\surefire569706108287309867\surefirebooter-20261207170308284_3.jar C:\Users\Sophie\AppData\Local\Temp\surefire569706108287309867 2026-12-07T17-03-08_124-jvmRun1 surefire-20261207170308284_1tmp surefire_0-20261207170308284_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\Sophie\AppData\Local\Temp\surefire10796967270681746477\surefirebooter-20261207221255122_3.jar C:\Users\Sophie\AppData\Local\Temp\surefire10796967270681746477 2026-12-07T22-12-55_047-jvmRun1 surefire-20261207221255122_1tmp surefire_0-20261207221255122_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="D:\VHP\vhp-datasteward\api\target\test-classes;D:\VHP\vhp-datasteward\api\target\classes;C:\Users\Sophie\.m2\repository\org\voror\voror-common\1.0-SNAPSHOT\voror-common-1.0-SNAPSHOT.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.0\jackson-databind-2.18.0.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.0\jackson-core-2.18.0.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.0\jackson-dataformat-yaml-2.18.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\s3\2.28.0\s3-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\aws-xml-protocol\2.28.0\aws-xml-protocol-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\aws-query-protocol\2.28.0\aws-query-protocol-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\protocol-core\2.28.0\protocol-core-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\arns\2.28.0\arns-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\profiles\2.28.0\profiles-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\crt-core\2.28.0\crt-core-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\http-auth\2.28.0\http-auth-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\identity-spi\2.28.0\identity-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\http-auth-spi\2.28.0\http-auth-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\http-auth-aws\2.28.0\http-auth-aws-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\checksums\2.28.0\checksums-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\checksums-spi\2.28.0\checksums-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\retries-spi\2.28.0\retries-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\sdk-core\2.28.0\sdk-core-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\retries\2.28.0\retries-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\auth\2.28.0\auth-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\http-auth-aws-eventstream\2.28.0\http-auth-aws-eventstream-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\eventstream\eventstream\1.0.1\eventstream-1.0.1.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\http-client-spi\2.28.0\http-client-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\regions\2.28.0\regions-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\annotations\2.28.0\annotations-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\utils\2.28.0\utils-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\aws-core\2.28.0\aws-core-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\metrics-spi\2.28.0\metrics-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\json-utils\2.28.0\json-utils-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\third-party-jackson-core\2.28.0\third-party-jackson-core-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\endpoints-spi\2.28.0\endpoints-spi-2.28.0.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\apache-client\2.28.0\apache-client-2.28.0.jar;C:\Users\Sophie\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\Sophie\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\Sophie\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\Sophie\.m2\repository\commons-codec\commons-codec\1.17.1\commons-codec-1.17.1.jar;C:\Users\Sophie\.m2\repository\software\amazon\awssdk\netty-nio-client\2.28.0\netty-nio-client-2.28.0.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-codec-http\4.1.112.Final\netty-codec-http-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-codec-http2\4.1.112.Final\netty-codec-http2-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-codec\4.1.112.Final\netty-codec-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-transport\4.1.112.Final\netty-transport-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-common\4.1.112.Final\netty-common-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-buffer\4.1.112.Final\netty-buffer-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-handler\4.1.112.Final\netty-handler-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-transport-native-unix-common\4.1.112.Final\netty-transport-native-unix-common-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-transport-classes-epoll\4.1.112.Final\netty-transport-classes-epoll-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\io\netty\netty-resolver\4.1.112.Final\netty-resolver-4.1.112.Final.jar;C:\Users\Sophie\.m2\repository\commons-io\commons-io\2.18.0\commons-io-2.18.0.jar;C:\Users\Sophie\.m2\repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;C:\Users\Sophie\.m2\repository\com\google\guava\guava\33.3.1-jre\guava-33.3.1-jre.jar;C:\Users\Sophie\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\Sophie\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\Sophie\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\Sophie\.m2\repository\org\checkerframework\checker-qual\3.43.0\checker-qual-3.43.0.jar;C:\Users\Sophie\.m2\repository\com\google\errorprone\error_prone_annotations\2.28.0\error_prone_annotations-2.28.0.jar;C:\Users\Sophie\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\Sophie\.m2\repository\com\sun\mail\javax.mail\1.6.2\javax.mail-1.6.2.jar;C:\Users\Sophie\.m2\repository\javax\activation\activation\1.1\activation-1.1.jar;C:\Users\Sophie\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\Sophie\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\Sophie\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\Sophie\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\Sophie\.m2\repository\org\voror\casdoor-tomcat-valve\1.0-SNAPSHOT\casdoor-tomcat-valve-1.0-SNAPSHOT.jar;C:\Users\Sophie\.m2\repository\org\voror\endeavour-auth-client\1.0-SNAPSHOT\endeavour-auth-client-1.0-SNAPSHOT.jar;C:\Users\Sophie\.m2\repository\jakarta\servlet\jakarta.servlet-api\6.0.0\jakarta.servlet-api-6.0.0.jar;C:\Users\Sophie\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\core\jersey-server\3.1.10\jersey-server-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\core\jersey-client\3.1.10\jersey-client-3.1.10.jar;C:\Users\Sophie\.m2\repository\jakarta\ws\rs\jakarta.ws.rs-api\3.1.0\jakarta.ws.rs-api-3.1.0.jar;C:\Users\Sophie\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\Sophie\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\core\jersey-common\3.1.10\jersey-common-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\glassfish\hk2\osgi-resource-locator\1.0.3\osgi-resource-locator-1.0.3.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\containers\jersey-container-servlet\3.1.10\jersey-container-servlet-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\containers\jersey-container-servlet-core\3.1.10\jersey-container-servlet-core-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\inject\jersey-hk2\3.1.10\jersey-hk2-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\glassfish\hk2\hk2-locator\3.0.6\hk2-locator-3.0.6.jar;C:\Users\Sophie\.m2\repository\org\glassfish\hk2\external\aopalliance-repackaged\3.0.6\aopalliance-repackaged-3.0.6.jar;C:\Users\Sophie\.m2\repository\org\glassfish\hk2\hk2-api\3.0.6\hk2-api-3.0.6.jar;C:\Users\Sophie\.m2\repository\org\glassfish\hk2\hk2-utils\3.0.6\hk2-utils-3.0.6.jar;C:\Users\Sophie\.m2\repository\org\javassist\javassist\3.30.2-GA\javassist-3.30.2-GA.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\media\jersey-media-json-jackson\3.1.10\jersey-media-json-jackson-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\ext\jersey-entity-filtering\3.1.10\jersey-entity-filtering-3.1.10.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.0\jackson-annotations-2.18.0.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\module\jackson-module-jakarta-xmlbind-annotations\2.18.0\jackson-module-jakarta-xmlbind-annotations-2.18.0.jar;C:\Users\Sophie\.m2\repository\org\glassfish\jersey\media\jersey-media-multipart\3.1.10\jersey-media-multipart-3.1.10.jar;C:\Users\Sophie\.m2\repository\org\jvnet\mimepull\mimepull\1.9.15\mimepull-1.9.15.jar;C:\Users\Sophie\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\Sophie\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;C:\Users\Sophie\.m2\repository\com\zaxxer\HikariCP\6.2.1\HikariCP-6.2.1.jar;C:\Users\Sophie\.m2\repository\io\dropwizard\metrics\metrics-annotation\4.2.28\metrics-annotation-4.2.28.jar;C:\Users\Sophie\.m2\repository\io\swagger\core\v3\swagger-jaxrs2\2.2.22\swagger-jaxrs2-2.2.22.jar;C:\Users\Sophie\.m2\repository\io\github\classgraph\classgraph\4.8.165\classgraph-4.8.165.jar;C:\Users\Sophie\.m2\repository\io\swagger\core\v3\swagger-models\2.2.22\swagger-models-2.2.22.jar;C:\Users\Sophie\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\Sophie\.m2\repository\io\swagger\core\v3\swagger-integration\2.2.22\swagger-integration-2.2.22.jar;C:\Users\Sophie\.m2\repository\io\swagger\core\v3\swagger-core\2.2.22\swagger-core-2.2.22.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.16.2\jackson-datatype-jsr310-2.16.2.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\jaxrs\jackson-jaxrs-json-provider\2.16.2\jackson-jaxrs-json-provider-2.16.2.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\jaxrs\jackson-jaxrs-base\2.16.2\jackson-jaxrs-base-2.16.2.jar;C:\Users\Sophie\.m2\repository\com\fasterxml\jackson\module\jackson-module-jaxb-annotations\2.16.2\jackson-module-jaxb-annotations-2.16.2.jar;C:\Users\Sophie\.m2\repository\io\swagger\core\v3\swagger-annotations\2.2.22\swagger-annotations-2.2.22.jar;C:\Users\Sophie\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\Sophie\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\Sophie\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\Sophie\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.0\junit-jupiter-5.11.0.jar;C:\Users\Sophie\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.0\junit-jupiter-api-5.11.0.jar;C:\Users\Sophie\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Sophie\.m2\repository\org\junit\platform\junit-platform-commons\1.11.0\junit-platform-commons-1.11.0.jar;C:\Users\Sophie\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Sophie\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.0\junit-jupiter-params-5.11.0.jar;C:\Users\Sophie\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.0\junit-jupiter-engine-5.11.0.jar;C:\Users\Sophie\.m2\repository\org\junit\platform\junit-platform-engine\1.11.0\junit-platform-engine-1.11.0.jar;C:\Users\Sophie\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\Sophie\.m2\repository\net\bytebuddy\byte-buddy\1.15.4\byte-buddy-1.15.4.jar;C:\Users\Sophie\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.4\byte-buddy-agent-1.15.4.jar;C:\Users\Sophie\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Sophie\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.2\tomcat-embed-core-11.0.2.jar;C:\Users\Sophie\.m2\repository\org\apache\tomcat\tomcat-annotations-api\11.0.2\tomcat-annotations-api-11.0.2.jar;C:\Users\Sophie\.m2\repository\com\h2database\h2\2.3.232\h2-2.3.232.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -31,7 +31,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\Sophie\AppData\Local\Temp\surefire569706108287309867\surefirebooter-20261207170308284_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\Sophie\AppData\Local\Temp\surefire10796967270681746477\surefirebooter-20261207221255122_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.10+8-LTS-217"/>
@@ -45,14 +45,15 @@
     <property name="localRepository" value="C:\Users\Sophie\.m2\repository"/>
     <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
     <property name="java.io.tmpdir" value="C:\Users\Sophie\AppData\Local\Temp\"/>
-    <property name="com.zaxxer.hikari.pool_number" value="76"/>
-    <property name="catalina.home" value="C:\Users\Sophie\AppData\Local\Temp\ds-tomcat7845283632505559100"/>
+    <property name="skip.frontend" value="true"/>
+    <property name="com.zaxxer.hikari.pool_number" value="77"/>
+    <property name="catalina.home" value="C:\Users\Sophie\AppData\Local\Temp\ds-tomcat6410295838713665812"/>
     <property name="java.version" value="21.0.10"/>
     <property name="user.dir" value="D:\VHP\vhp-datasteward\api"/>
     <property name="os.arch" value="amd64"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
-    <property name="catalina.base" value="C:\Users\Sophie\AppData\Local\Temp\ds-tomcat7845283632505559100"/>
+    <property name="catalina.base" value="C:\Users\Sophie\AppData\Local\Temp\ds-tomcat6410295838713665812"/>
     <property name="native.encoding" value="Cp1252"/>
     <property name="java.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk-21.0.10\bin;C:\Users\Sophie\bin;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\local\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Users\Sophie\bin;C:\Program Files\Amazon Corretto\jdk1.8.0_512\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\libnvvp;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\WINDOWS\System32\OpenSSH;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\PuTTY;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\Amazon\AWSCLIV2;C:\Program Files\NVIDIA Corporation\Nsight Compute 2025.1.0;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;C:\Program Files\RedHat\Podman;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Git\cmd;C:\Program Files\nodejs;C:\Program Files\CMake\bin;C:\Users\Sophie\.unsloth\studio\bin;C:\Users\Sophie\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\Sophie\AppData\Local\Programs\Python\Python313;C:\Users\Sophie\AppData\Local\Programs\Python\Launcher;C:\Users\Sophie\AppData\Local\Microsoft\WindowsApps;C:\Users\Sophie\AppData\Local\GitHubDesktop\bin;C:\Users\Sophie\AppData\Local\Programs\Ollama;C:\Users\Sophie\.lmstudio\bin;C:\Users\Sophie\.dotnet\tools;C:\Users\Sophie\.local\bin;C:\Program Files\Apache\Maven\apache-maven-3.9.14\bin;C:\Program Files (x86)\WinSCP;C:\Users\Sophie\AppData\Local\Programs\Zed\bin;C:\Users\Sophie\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\Sophie\AppData\Roaming\npm;C:\Users\Sophie\AppData\Local\Programs\Python\Python313;C:\Program Files\nodejs;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin\vendor_perl;C:\Program Files\Git\usr\bin\core_perl;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
@@ -62,45 +63,45 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="apiNeedsATokenAndWorksWithOne" classname="org.voror.datasteward.web.PublicPathTest" time="0.062">
-    <system-err><![CDATA[Dec 07, 2026 5:03:11 PM org.apache.coyote.AbstractProtocol init
+  <testcase name="apiNeedsATokenAndWorksWithOne" classname="org.voror.datasteward.web.PublicPathTest" time="0.083">
+    <system-err><![CDATA[Dec 07, 2026 10:12:58 PM org.apache.coyote.AbstractProtocol init
 INFO: Initializing ProtocolHandler ["http-nio-auto-1"]
-Dec 07, 2026 5:03:11 PM org.apache.catalina.core.StandardService startInternal
+Dec 07, 2026 10:12:58 PM org.apache.catalina.core.StandardService startInternal
 INFO: Starting service [Tomcat]
-Dec 07, 2026 5:03:11 PM org.apache.catalina.core.StandardEngine startInternal
+Dec 07, 2026 10:12:58 PM org.apache.catalina.core.StandardEngine startInternal
 INFO: Starting Servlet engine: [Apache Tomcat/11.0.2]
-Dec 07, 2026 5:03:11 PM org.apache.catalina.startup.ContextConfig getDefaultWebXmlFragment
+Dec 07, 2026 10:12:58 PM org.apache.catalina.startup.ContextConfig getDefaultWebXmlFragment
 INFO: No global web.xml found
-Dec 07, 2026 5:03:14 PM org.glassfish.jersey.internal.Errors logErrors
-WARNING: The following warnings have been detected: WARNING: The (sub)resource method getSummary in org.voror.datasteward.endpoints.DataSharingSummaryEndpoint contains empty path annotation.
-WARNING: The (sub)resource method postCohort in org.voror.datasteward.endpoints.CohortEndpoint contains empty path annotation.
+Dec 07, 2026 10:13:01 PM org.glassfish.jersey.internal.Errors logErrors
+WARNING: The following warnings have been detected: WARNING: The (sub)resource method postCohort in org.voror.datasteward.endpoints.CohortEndpoint contains empty path annotation.
 WARNING: The (sub)resource method getCohort in org.voror.datasteward.endpoints.CohortEndpoint contains empty path annotation.
 WARNING: The (sub)resource method deleteCohorts in org.voror.datasteward.endpoints.CohortEndpoint contains empty path annotation.
+WARNING: The (sub)resource method getSummary in org.voror.datasteward.endpoints.DataSharingSummaryEndpoint contains empty path annotation.
 WARNING: The (sub)resource method getExtractTechnicalDetails in org.voror.datasteward.endpoints.ExtractTechnicalDetailsEndpoint contains empty path annotation.
 WARNING: The (sub)resource method getDocument in org.voror.datasteward.endpoints.DocumentEndpoint contains empty path annotation.
 WARNING: The (sub)resource method deleteOrganisations in org.voror.datasteward.endpoints.OrganisationEndpoint contains empty path annotation.
-WARNING: The (sub)resource method getOrganisation in org.voror.datasteward.endpoints.OrganisationEndpoint contains empty path annotation.
 WARNING: The (sub)resource method postOrganisation in org.voror.datasteward.endpoints.OrganisationEndpoint contains empty path annotation.
-WARNING: The (sub)resource method postProject in org.voror.datasteward.endpoints.ProjectEndpoint contains empty path annotation.
-WARNING: The (sub)resource method getProject in org.voror.datasteward.endpoints.ProjectEndpoint contains empty path annotation.
-WARNING: The (sub)resource method deleteProjects in org.voror.datasteward.endpoints.ProjectEndpoint contains empty path annotation.
+WARNING: The (sub)resource method getOrganisation in org.voror.datasteward.endpoints.OrganisationEndpoint contains empty path annotation.
 WARNING: The (sub)resource method list in org.voror.datasteward.endpoints.AuditEndpoint contains empty path annotation.
+WARNING: The (sub)resource method getProject in org.voror.datasteward.endpoints.ProjectEndpoint contains empty path annotation.
+WARNING: The (sub)resource method postProject in org.voror.datasteward.endpoints.ProjectEndpoint contains empty path annotation.
+WARNING: The (sub)resource method deleteProjects in org.voror.datasteward.endpoints.ProjectEndpoint contains empty path annotation.
 WARNING: The (sub)resource method getRegion in org.voror.datasteward.endpoints.RegionEndpoint contains empty path annotation.
 WARNING: The (sub)resource method postRegion in org.voror.datasteward.endpoints.RegionEndpoint contains empty path annotation.
 WARNING: The (sub)resource method deleteRegions in org.voror.datasteward.endpoints.RegionEndpoint contains empty path annotation.
 WARNING: The (sub)resource method postDpa in org.voror.datasteward.endpoints.DpaEndpoint contains empty path annotation.
 WARNING: The (sub)resource method deleteDpas in org.voror.datasteward.endpoints.DpaEndpoint contains empty path annotation.
 WARNING: The (sub)resource method getDpa in org.voror.datasteward.endpoints.DpaEndpoint contains empty path annotation.
-WARNING: The (sub)resource method postDataSet in org.voror.datasteward.endpoints.DataSetEndpoint contains empty path annotation.
-WARNING: The (sub)resource method deleteDataSets in org.voror.datasteward.endpoints.DataSetEndpoint contains empty path annotation.
-WARNING: The (sub)resource method getDataSet in org.voror.datasteward.endpoints.DataSetEndpoint contains empty path annotation.
 WARNING: The (sub)resource method postDsa in org.voror.datasteward.endpoints.DsaEndpoint contains empty path annotation.
 WARNING: The (sub)resource method deleteDsas in org.voror.datasteward.endpoints.DsaEndpoint contains empty path annotation.
 WARNING: The (sub)resource method getDsa in org.voror.datasteward.endpoints.DsaEndpoint contains empty path annotation.
+WARNING: The (sub)resource method postDataSet in org.voror.datasteward.endpoints.DataSetEndpoint contains empty path annotation.
+WARNING: The (sub)resource method deleteDataSets in org.voror.datasteward.endpoints.DataSetEndpoint contains empty path annotation.
+WARNING: The (sub)resource method getDataSet in org.voror.datasteward.endpoints.DataSetEndpoint contains empty path annotation.
 
-Dec 07, 2026 5:03:14 PM org.apache.catalina.core.ApplicationContext log
+Dec 07, 2026 10:13:01 PM org.apache.catalina.core.ApplicationContext log
 INFO: Marking servlet [jsp] as unavailable
-Dec 07, 2026 5:03:14 PM org.apache.catalina.core.StandardContext loadOnStartup
+Dec 07, 2026 10:13:01 PM org.apache.catalina.core.StandardContext loadOnStartup
 SEVERE: Servlet [jsp] in web application [/vhp-datasteward] threw load() exception
 java.lang.ClassNotFoundException: org.apache.jasper.servlet.JspServlet
 	at org.apache.catalina.loader.WebappClassLoaderBase.loadClass(WebappClassLoaderBase.java:1222)
@@ -196,32 +197,32 @@ java.lang.ClassNotFoundException: org.apache.jasper.servlet.JspServlet
 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 
-Dec 07, 2026 5:03:14 PM org.apache.coyote.AbstractProtocol start
-INFO: Starting ProtocolHandler ["http-nio-auto-1-58156"]
+Dec 07, 2026 10:13:01 PM org.apache.coyote.AbstractProtocol start
+INFO: Starting ProtocolHandler ["http-nio-auto-1-61684"]
 ]]></system-err>
   </testcase>
   <testcase name="versionIsPublic" classname="org.voror.datasteward.web.PublicPathTest" time="0.004"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[1]" classname="org.voror.datasteward.web.PublicPathTest" time="0.008"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[2]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[1]" classname="org.voror.datasteward.web.PublicPathTest" time="0.007"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[2]" classname="org.voror.datasteward.web.PublicPathTest" time="0.003"/>
   <testcase name="otherResourcesAre404UnderPublic(String)[3]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[4]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[5]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[6]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[4]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[5]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[6]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
   <testcase name="otherResourcesAre404UnderPublic(String)[7]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
   <testcase name="otherResourcesAre404UnderPublic(String)[8]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[9]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
-  <testcase name="otherResourcesAre404UnderPublic(String)[10]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[9]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="otherResourcesAre404UnderPublic(String)[10]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
   <testcase name="otherResourcesAre404UnderPublic(String)[11]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
   <testcase name="writesAre404UnderPublic" classname="org.voror.datasteward.web.PublicPathTest" time="0.005"/>
-  <testcase name="organisationIsNotReadableWithoutAToken" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="organisationIsNotReadableWithoutAToken" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
   <testcase name="pathTricksDoNotReachOtherResources(String)[1]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
-  <testcase name="pathTricksDoNotReachOtherResources(String)[2]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="pathTricksDoNotReachOtherResources(String)[2]" classname="org.voror.datasteward.web.PublicPathTest" time="0.003"/>
   <testcase name="pathTricksDoNotReachOtherResources(String)[3]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
   <testcase name="pathTricksDoNotReachOtherResources(String)[4]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
-  <testcase name="pathTricksDoNotReachOtherResources(String)[5]" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
+  <testcase name="pathTricksDoNotReachOtherResources(String)[5]" classname="org.voror.datasteward.web.PublicPathTest" time="0.001"/>
   <testcase name="systemEndpointAlsoAnswersUnderApi" classname="org.voror.datasteward.web.PublicPathTest" time="0.002"/>
   <testcase name="loginCallsAreStillRouted" classname="org.voror.datasteward.web.PublicPathTest" time="0.02">
-    <system-err><![CDATA[Dec 07, 2026 5:03:14 PM org.glassfish.jersey.server.ServerRuntime$Responder process
+    <system-err><![CDATA[Dec 07, 2026 10:13:01 PM org.glassfish.jersey.server.ServerRuntime$Responder process
 WARNING: An exception mapping did not successfully produce and processed a response. Logging the exception propagated to the default exception mapper.
 java.lang.IllegalStateException: ConfigManager not initialized
 	at org.voror.common.config.ConfigManager.getInstance(ConfigManager.java:36)
@@ -273,7 +274,7 @@ java.lang.IllegalStateException: ConfigManager not initialized
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-Dec 07, 2026 5:03:14 PM org.apache.catalina.core.StandardWrapperValve invoke
+Dec 07, 2026 10:13:01 PM org.apache.catalina.core.StandardWrapperValve invoke
 SEVERE: Servlet.service() for servlet [VHP DataSteward Public] in context with path [/vhp-datasteward] threw exception [java.lang.IllegalStateException: ConfigManager not initialized] with root cause
 java.lang.IllegalStateException: ConfigManager not initialized
 	at org.voror.common.config.ConfigManager.getInstance(ConfigManager.java:36)
@@ -325,7 +326,7 @@ java.lang.IllegalStateException: ConfigManager not initialized
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-Dec 07, 2026 5:03:14 PM org.glassfish.jersey.server.ServerRuntime$Responder process
+Dec 07, 2026 10:13:01 PM org.glassfish.jersey.server.ServerRuntime$Responder process
 WARNING: An exception mapping did not successfully produce and processed a response. Logging the exception propagated to the default exception mapper.
 java.lang.IllegalStateException: ConfigManager not initialized
 	at org.voror.common.config.ConfigManager.getInstance(ConfigManager.java:36)
@@ -377,7 +378,7 @@ java.lang.IllegalStateException: ConfigManager not initialized
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-Dec 07, 2026 5:03:14 PM org.apache.catalina.core.StandardWrapperValve invoke
+Dec 07, 2026 10:13:01 PM org.apache.catalina.core.StandardWrapperValve invoke
 SEVERE: Servlet.service() for servlet [VHP DataSteward Public] in context with path [/vhp-datasteward] threw exception [java.lang.IllegalStateException: ConfigManager not initialized] with root cause
 java.lang.IllegalStateException: ConfigManager not initialized
 	at org.voror.common.config.ConfigManager.getInstance(ConfigManager.java:36)
